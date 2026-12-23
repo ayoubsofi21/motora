@@ -53,3 +53,20 @@ export function Pagination({ page, pages, onChange }) {
   )
 }
 
+export function Rating({ value, className }) {
+  return <span className={cn('inline-flex items-center gap-1 text-[13px]', className)}><Star className="size-3.5 fill-current text-warn" /> {value.toFixed(1)}</span>
+}
+
+export function Breadcrumbs({ items, className }) {
+  return (
+    <nav aria-label="Breadcrumb" className={cn('no-scrollbar flex items-center gap-2 overflow-x-auto text-[11px] font-medium uppercase tracking-[0.14em] whitespace-nowrap text-current/60', className)}>
+      {items.map((it, i) => (
+        <span key={i} className="flex items-center gap-2">
+          {i > 0 && <span aria-hidden>/</span>}
+          {it.to ? <Link to={it.to} className="hover:text-current">{it.label}</Link> : <span className="text-current">{it.label}</span>}
+        </span>
+      ))}
+    </nav>
+  )
+}
+
