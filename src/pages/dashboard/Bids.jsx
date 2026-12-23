@@ -48,3 +48,16 @@ export default function Bids() {
   )
 }
 
+export function AuctionHistory() {
+  useDocumentTitle('Auction history')
+  const past = useMyBids().filter((b) => b.status === 'ended')
+  const won = past.filter((b) => b.won)
+  return (
+    <div>
+      <DashHeader title="Auction history" description={past.length ? `${past.length} closed ${past.length === 1 ? 'auction' : 'auctions'} · ${won.length} won` : 'Closed auctions you took part in.'} />
+      {past.length === 0 ? (
+        <EmptyState icon={History} title="No auction history yet" description="Once an auction you've bid on closes, the result will be recorded here." action={<Button to="/auctions?status=ended" variant="outline">See recent results</Button>} />
+      ) : <div className="border-b border-line">{past.map((b) => <Row key={b.auction.id} b={b} ended />)}</div>}
+    </div>
+  )
+}
