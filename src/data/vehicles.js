@@ -51,3 +51,6 @@ const RAW = [
   ['bentley-continental-gt-2021', 'Bentley', 'Continental GT', 'V8', 2021, 214000, 7300, 'Petrol', 'Automatic', 'Used', 'Coupe', 'Onyx', '4.0L Twin-Turbo V8', 542, 3.9, 'AWD', 's6', '1618418721668-0d1f72aa4bab', { originalPrice: 229000, f: ['lux', 'tech'] }],
 ]
 
+const CITIES = { s1: 'Los Angeles, CA', s2: 'Miami, FL', s3: 'Austin, TX', s4: 'Seattle, WA', s5: 'Chicago, IL', s6: 'New York, NY' }
+const DAY = 86_400_000
+
