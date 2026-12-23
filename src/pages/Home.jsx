@@ -258,3 +258,25 @@ function Brands() {
   )
 }
 
+/* ---------------- Recently added ---------------- */
+function Recent() {
+  const rail = useRef(null)
+  const latest = useMemo(() => [...vehicles].sort((a, b) => new Date(b.listedAt) - new Date(a.listedAt)).slice(0, 10), [])
+  const scroll = (d) => rail.current?.scrollBy({ left: d * rail.current.clientWidth * 0.75, behavior: 'smooth' })
+  return (
+    <section className="mt-28">
+      <div className="container-x">
+        <SectionHeader index="05" eyebrow="Recently added" title="New to the collection" action={
+          <div className="flex gap-2">
+            <button onClick={() => scroll(-1)} aria-label="Scroll left" className="grid size-11 place-items-center rounded-full border border-ink/25 hover:bg-ink hover:text-paper"><ArrowLeft className="size-4" strokeWidth={1.5} /></button>
+            <button onClick={() => scroll(1)} aria-label="Scroll right" className="grid size-11 place-items-center rounded-full border border-ink/25 hover:bg-ink hover:text-paper"><ArrowRight className="size-4" strokeWidth={1.5} /></button>
+          </div>
+        } />
+      </div>
+      <div ref={rail} className="no-scrollbar flex snap-x gap-6 overflow-x-auto scroll-px-5 px-5 md:scroll-px-10 md:px-10 xl:px-[max(2.5rem,calc((100vw-1440px)/2+2.5rem))]">
+        {latest.map((c) => <CarCard key={c.id} car={c} className="w-[300px] shrink-0 snap-start sm:w-[360px]" />)}
+      </div>
+    </section>
+  )
+}
+
