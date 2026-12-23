@@ -12,3 +12,32 @@ export function CarBadge({ car }) {
   return null
 }
 
+// Editorial listing: photograph on the car's own tone, hairline caption beneath — no card container.
+export default function CarCard({ car, layout = 'grid', className }) {
+  if (layout === 'list') return <CarRow car={car} className={className} />
+  const title = `${car.make} ${car.model}`
+  return (
+    <Link to={`/cars/${car.id}`} className={cn('group block', className)}>
+      <div className="relative aspect-[4/3] overflow-hidden" style={{ backgroundColor: car.tone?.bg }}>
+        <img src={car.image} alt={`${car.year} ${title}`} loading="lazy" className="size-full object-cover transition duration-[900ms] ease-out group-hover:scale-[1.035]" />
+        <div className="absolute top-3 left-3"><CarBadge car={car} /></div>
+        <FavoriteButton id={car.id} label={title} className="absolute top-3 right-3 opacity-90" />
+      </div>
+      <div className="mt-4 flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <p className="label">{car.year} · {car.trim}</p>
+          <h3 className="mt-1.5 truncate text-[27px] leading-none">{title}</h3>
+        </div>
+        <ArrowUpRight className="mt-1 size-5 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" strokeWidth={1.25} />
+      </div>
+      <div className="mt-4 flex items-end justify-between gap-3 border-t border-line pt-3">
+        <p className="text-[13px] text-muted">{shortMileage(car.mileage)} · {car.fuel} · {car.transmission === 'Automatic' ? 'Auto' : 'Manual'}</p>
+        <p className="text-right">
+          {car.originalPrice && <span className="mr-2 text-[12px] text-subtle line-through tabular">{formatPrice(car.originalPrice)}</span>}
+          <span className="text-[17px] font-medium tabular">{formatPrice(car.price)}</span>
+        </p>
+      </div>
+    </Link>
+  )
+}
+
