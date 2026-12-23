@@ -19,3 +19,26 @@ function Wrap({ id, label, error, hint, children, className, optional }) {
   )
 }
 
+export const Input = forwardRef(function Input({ label, error, hint, icon: Icon, className, inputClassName, optional, type = 'text', ...props }, ref) {
+  const id = useId()
+  const [show, setShow] = useState(false)
+  const isPw = type === 'password'
+  return (
+    <Wrap id={id} label={label} error={error} hint={hint} className={className} optional={optional}>
+      <div className="relative">
+        {Icon && <Icon className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-subtle" strokeWidth={1.5} />}
+        <input
+          ref={ref} id={id} type={isPw && show ? 'text' : type} aria-invalid={!!error} aria-describedby={error ? `${id}-err` : undefined}
+          className={cn(base, 'h-12', Icon && 'pl-11', isPw && 'pr-12', error ? 'border-live' : 'border-line', inputClassName)}
+          {...props}
+        />
+        {isPw && (
+          <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? 'Hide password' : 'Show password'} className="absolute top-1/2 right-3 -translate-y-1/2 p-1.5 text-muted hover:text-ink">
+            {show ? <EyeOff className="size-4" strokeWidth={1.5} /> : <Eye className="size-4" strokeWidth={1.5} />}
+          </button>
+        )}
+      </div>
+    </Wrap>
+  )
+})
+
