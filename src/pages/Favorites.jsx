@@ -49,3 +49,11 @@ export function SavedVehicles({ compact }) {
   )
 }
 
+export function WatchedAuctions({ compact }) {
+  const { watchlist } = useStore()
+  const auctions = useAuctions().filter((a) => watchlist.includes(a.id))
+  if (!auctions.length)
+    return <EmptyState icon={Bookmark} title="You're not watching any auctions" description="Bookmark a lot to follow its bids and get reminded before it closes." action={<Button to="/auctions">Explore auctions</Button>} />
+  return <div className={`grid gap-x-6 gap-y-12 ${compact ? 'sm:grid-cols-2 xl:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>{auctions.map((a) => <AuctionCard key={a.id} auction={a} />)}</div>
+}
+
