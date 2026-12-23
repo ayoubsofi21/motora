@@ -309,3 +309,25 @@ function SellBand() {
   )
 }
 
+/* ---------------- Testimonial ---------------- */
+function Voices() {
+  const [i, setI] = useState(0)
+  const t = TESTIMONIALS[i]
+  return (
+    <section className="container-x mt-28">
+      <SectionHeader index="06" eyebrow="Buyers & sellers" title="In their words" />
+      <figure className="mx-auto max-w-4xl text-center">
+        <blockquote key={i} className="display animate-fade-up text-[36px] leading-[1.1] sm:text-[52px]">“{t.quote}”</blockquote>
+        <figcaption className="mt-10 flex flex-wrap justify-center gap-8">
+          {TESTIMONIALS.map((x, k) => (
+            <button key={x.name} onClick={() => setI(k)} aria-pressed={k === i} className={cn('border-t pt-3 text-left transition', k === i ? 'border-ink text-ink' : 'border-line text-muted hover:text-ink')}>
+              <span className="block text-[14px]">{x.name}</span>
+              <span className="text-[12px] text-muted">{x.role}</span>
+            </button>
+          ))}
+        </figcaption>
+      </figure>
+    </section>
+  )
+}
+
