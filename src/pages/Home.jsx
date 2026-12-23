@@ -114,3 +114,18 @@ function Hero() {
   )
 }
 
+/* ---------------- Smart search ---------------- */
+function SearchBand() {
+  return (
+    <section className="container-x pt-24 pb-6">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="lg:col-span-3"><p className="label">Smart search</p></div>
+        <div className="lg:col-span-9">
+          <h2 className="display mb-10 text-[44px] sm:text-[64px]">Describe it. <span className="italic text-muted">We'll find it.</span></h2>
+          <SmartSearch />
+        </div>
+      </div>
+    </section>
+  )
+}
+
