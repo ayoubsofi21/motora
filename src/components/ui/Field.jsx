@@ -84,3 +84,13 @@ export function Checkbox({ label, checked, onChange, className, description }) {
   )
 }
 
+export function Chip({ active, children, onClick, className }) {
+  return (
+    <button
+      type="button" onClick={onClick} aria-pressed={active}
+      className={cn('inline-flex h-9 items-center gap-1.5 rounded-[2px] border px-3.5 text-[13px] transition-colors', active ? 'border-ink bg-ink text-paper' : 'border-line text-ink-2 hover:border-ink/50', className)}
+    >
+      {children}
+    </button>
+  )
+}
