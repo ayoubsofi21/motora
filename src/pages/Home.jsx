@@ -240,3 +240,21 @@ function Collections() {
   )
 }
 
+/* ---------------- Brands: typographic index ---------------- */
+function Brands() {
+  const counts = useMemo(() => Object.fromEntries(BRANDS.map((b) => [b.name, vehicles.filter((v) => v.make === b.name).length])), [])
+  return (
+    <section className="container-x mt-28">
+      <SectionHeader index="04" eyebrow="Marques" title="Browse by maker" action={<Button to="/cars" variant="link">Full collection</Button>} />
+      <div className="grid grid-cols-2 border-t border-l border-line sm:grid-cols-3 lg:grid-cols-4">
+        {BRANDS.map((b) => (
+          <Link key={b.name} to={`/cars?make=${encodeURIComponent(b.name)}`} className="group flex min-h-36 flex-col justify-between border-r border-b border-line p-5 transition-colors duration-500 hover:bg-ink hover:text-paper sm:p-6">
+            <span className="flex justify-between text-[11px] uppercase tracking-[0.16em] text-muted group-hover:text-paper/50"><span>{b.country}</span><span className="tabular">{pad(counts[b.name])}</span></span>
+            <span className="font-display text-[30px] leading-none sm:text-[38px]">{b.name}</span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  )
+}
+
