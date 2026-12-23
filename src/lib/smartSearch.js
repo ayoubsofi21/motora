@@ -56,3 +56,12 @@ export function describeFilters(f) {
   return out
 }
 
+export function toSearchParams(f) {
+  const p = new URLSearchParams()
+  for (const [k, v] of Object.entries(f)) {
+    if (Array.isArray(v)) v.length && p.set(k, v.join(','))
+    else if (v === true) p.set(k, '1')
+    else if (v) p.set(k, v)
+  }
+  return p
+}
