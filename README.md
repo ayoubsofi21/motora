@@ -11,3 +11,22 @@ npm run build
 **Demo account:** `demo@motora.com` / `Demo1234` (or register a new one). State lives in `localStorage`, so clear it to reset.
 Append `?simulate=error` to `/cars` or a car URL to see the error states.
 
+## Design system — editorial
+
+Warm paper, dark brown ink and a muted oxblood accent. The cars bring the rest of the colour: each vehicle has a `tone` taken from its paint colour (`src/data/tones.js`), and immersive pages (home hero, car and lot pages) use that tone for their background. The navbar turns transparent over them.
+
+| Token | Value | Use |
+|---|---|---|
+| `canvas` / `paper` | `#EDE5D8` / `#F6F1E8` | page background / raised panels |
+| `ink` / `espresso` | `#2A1D16` / `#1B1310` | text, primary buttons / footer, dark bands |
+| `accent` | `#9B3A2B` | bids, primary auction actions, highlights |
+| `muted` / `line` | `#7B695B` / `#D6C8B5` | secondary text / hairlines |
+| `live` / `success` / `warn` | `#B8432F` / `#56703F` / `#A9772A` | status |
+| Tones | oxblood, ochre, rust, bone, espresso, stone, slate, olive | per-car backgrounds (`bg`, `deep`, `fg`, `muted`) |
+| Type | Instrument Serif (display, italics for emphasis) · Inter (UI, 11px uppercase labels) | tabular numerals for prices and timers |
+| Shape | 2px corners, hairline rules instead of boxed cards, 12-column editorial grids | |
+
+Tokens and utilities (`label`, `display`, `container-x`) are defined in `src/index.css`.
+
+**Smart search** (`src/lib/smartSearch.js`) turns phrases like "manual porsche under 150k" or "red coupe 2020+" into marketplace filters and shows how it read them before you submit.
+
