@@ -24,3 +24,9 @@ const RAW = [
   { id: 'lot-1037', make: 'Chevrolet', model: 'Camaro', trim: 'ZL1 1LE', year: 2020, mileage: 7800, color: 'Shadow Gray', engine: '6.2L Supercharged V8', horsepower: 650, transmission: 'Manual', fuel: 'Petrol', drivetrain: 'RWD', location: 'Detroit, MI', photo: '1492144534655-ae79c964c9d7', start: 54000, increment: 500, reserve: 62000, endOffset: -28 * H, bids: 19 },
 ]
 
+// Deterministic pseudo-random so seeded bid histories are stable between reloads
+function seeded(n) {
+  let x = n
+  return () => ((x = (x * 9301 + 49297) % 233280) / 233280)
+}
+
