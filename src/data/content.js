@@ -20,3 +20,9 @@ export const TEAM = [
   { name: 'Omar Haddad', role: 'Head of Product', photo: img('1507003211169-0a1dd7228f2d', 400) },
 ]
 
+export const FAQS = [
+  { q: 'How does Motora verify vehicles?', a: 'Every listing goes through a 150–200 point inspection by certified technicians, a title and lien check, and a history report before it is published.' },
+  { q: 'Can I return a car I bought?', a: 'Fixed-price purchases include a 7-day / 250-mile return window. Auction wins are final once the inspection report is accepted.' },
+  { q: 'What fees do buyers pay?', a: 'There are no buyer fees on fixed-price listings. Auction winners pay a 4.5% buyer premium, capped at $7,500.' },
+  { q: 'How long does delivery take?', a: 'Most deliveries in the continental US arrive within 5–9 business days using fully enclosed transport.' },
+]
