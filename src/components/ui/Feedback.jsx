@@ -17,3 +17,14 @@ export function EmptyState({ icon: Icon, title, description, action, className }
   )
 }
 
+export function ErrorState({ title = 'Something went wrong', error, onRetry, className }) {
+  return (
+    <div role="alert" className={cn('flex flex-col items-center border-y border-line px-6 py-20 text-center', className)}>
+      <CircleAlert className="mb-6 size-7 text-live" strokeWidth={1.25} />
+      <h3 className="text-[34px] leading-tight">{title}</h3>
+      <p className="mt-3 max-w-md text-[15px] text-muted">{error?.message || 'Please check your connection and try again.'}</p>
+      {onRetry && <Button variant="outline" size="sm" className="mt-8" onClick={onRetry}><RefreshCw className="size-3.5" /> Try again</Button>}
+    </div>
+  )
+}
+
