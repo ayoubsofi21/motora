@@ -84,3 +84,7 @@ input[type="range"].range::-moz-range-thumb {
 }
 input[type="range"].plain { accent-color: var(--color-ink); }
 
+@utility label { font-family: var(--font-sans); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.16em; color: var(--color-muted); }
+@utility eyebrow { font-family: var(--font-sans); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.16em; color: var(--color-muted); }
+@utility display { font-family: var(--font-display); font-weight: 400; line-height: 0.92; letter-spacing: -0.015em; }
+@utility card { background-color: var(--color-paper); }
