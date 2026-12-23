@@ -89,3 +89,11 @@ export const vehicles = RAW.map((r, i) => {
   return v
 })
 
+export const MAKES = [...new Set(vehicles.map((v) => v.make))].sort()
+export const modelsFor = (make) => [...new Set(vehicles.filter((v) => !make || v.make === make).map((v) => v.model))].sort()
+export const FUELS = ['Petrol', 'Diesel', 'Hybrid', 'Electric']
+export const TRANSMISSIONS = ['Automatic', 'Manual']
+export const CONDITIONS = ['New', 'Certified', 'Used']
+export const BODIES = ['Coupe', 'Sedan', 'SUV', 'Convertible', 'Hatchback', 'Wagon']
+export const PRICE_BOUNDS = [0, 350000]
+export const YEAR_BOUNDS = [2015, 2025]
