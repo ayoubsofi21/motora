@@ -49,3 +49,9 @@ src/
                  SellCar, About, Contact, NotFound, auth/*, dashboard/*
 ```
 
+## Notable behaviour
+
+- Marketplace filters, search, sort and pagination are stored in the URL, so results can be shared and the back button works.
+- Auctions: countdowns, reserve status, quick bids, confirmation with buyer premium, anti-sniping (bids in the last 2 minutes extend the clock), simulated rival bidders with outbid alerts.
+- Sell flow: 5 validated steps, autosaved draft, drag-and-drop photo upload with client-side compression. Published listings appear in the marketplace.
+- Photos are from Unsplash's CDN. Galleries use zoomed crops of the same photo, so a listing never shows a different car.
