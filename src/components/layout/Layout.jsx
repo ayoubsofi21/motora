@@ -33,3 +33,16 @@ export default function Layout() {
   )
 }
 
+export function RequireAuth({ children }) {
+  const { user } = useAuth()
+  const location = useLocation()
+  if (!user) return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />
+  return children
+}
+
+export function GuestOnly({ children }) {
+  const { user } = useAuth()
+  const location = useLocation()
+  if (user) return <Navigate to={location.state?.from || '/dashboard'} replace />
+  return children
+}
