@@ -18,3 +18,21 @@ export function SectionHeader({ index, eyebrow, title, description, action, clas
   )
 }
 
+// Underlined text tabs instead of pill segmented controls.
+export function Tabs({ options, value, onChange, className }) {
+  return (
+    <div role="tablist" className={cn('no-scrollbar flex max-w-full gap-7 overflow-x-auto border-b border-line', className)}>
+      {options.map((o) => (
+        <button
+          key={o.value} role="tab" aria-selected={value === o.value} onClick={() => onChange(o.value)}
+          className={cn('relative -mb-px flex shrink-0 items-baseline gap-1.5 border-b py-3 text-[14px] transition-colors', value === o.value ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink')}
+        >
+          {o.label}
+          {o.count !== undefined && <sup className="text-[10px] tabular">{o.count}</sup>}
+        </button>
+      ))}
+    </div>
+  )
+}
+export const Segmented = Tabs
+
