@@ -68,3 +68,11 @@ export default function AuctionCard({ auction: a, className }) {
   )
 }
 
+export function AuctionCardSkeleton() {
+  return (
+    <div>
+      <Skeleton className="aspect-[4/3]" />
+      <Skeleton className="mt-4 h-3 w-1/3" /><Skeleton className="mt-2 h-7 w-3/4" /><Skeleton className="mt-4 h-9 w-full" />
+    </div>
+  )
+}
