@@ -17,3 +17,33 @@ const LINKS = [
   { to: '/dashboard/profile', label: 'Settings' },
 ]
 
+export default function DashboardLayout() {
+  const { user } = useAuth()
+  return (
+    <div className="container-x pt-10">
+      <div className="flex flex-wrap items-end justify-between gap-6 border-b border-ink/80 pb-6">
+        <div className="flex items-center gap-5">
+          <Avatar initials={initials(user.name)} size="lg" />
+          <div>
+            <p className="label">Member since {formatDate(user.memberSince, { month: 'long', year: 'numeric' })}</p>
+            <p className="mt-1 font-display text-[40px] leading-none">{user.name}</p>
+          </div>
+        </div>
+        <Button to="/sell" variant="accent"><Plus className="size-3.5" /> List a car</Button>
+      </div>
+      <div className="grid grid-cols-1 gap-10 pt-10 lg:grid-cols-[220px_1fr] lg:gap-14">
+        <aside>
+          <nav aria-label="Dashboard" className="no-scrollbar -mx-5 flex gap-6 overflow-x-auto border-b border-line px-5 lg:sticky lg:top-24 lg:mx-0 lg:flex-col lg:gap-0 lg:border-b-0 lg:px-0">
+            {LINKS.map(({ to, label, end }, i) => (
+              <NavLink key={to} to={to} end={end} className={({ isActive }) => cn('flex shrink-0 items-baseline gap-3 py-3 text-[15px] transition lg:border-b lg:border-line', isActive ? 'text-ink' : 'text-muted hover:text-ink')}>
+                {({ isActive }) => (<><span className="hidden text-[11px] tabular lg:inline">{String(i + 1).padStart(2, '0')}</span><span className={cn(isActive && 'font-display text-[22px] italic leading-none')}>{label}</span></>)}
+              </NavLink>
+            ))}
+          </nav>
+        </aside>
+        <div className="min-w-0"><Outlet /></div>
+      </div>
+    </div>
+  )
+}
+
