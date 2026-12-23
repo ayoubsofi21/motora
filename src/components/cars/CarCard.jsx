@@ -65,3 +65,20 @@ function CarRow({ car, className }) {
   )
 }
 
+export function CarCardSkeleton({ layout = 'grid' }) {
+  if (layout === 'list')
+    return (
+      <div className="grid gap-5 border-t border-line py-5 sm:grid-cols-[260px_1fr]">
+        <Skeleton className="aspect-[16/10]" />
+        <div className="space-y-3"><Skeleton className="h-3 w-40" /><Skeleton className="h-8 w-2/3" /><Skeleton className="h-3 w-1/2" /></div>
+      </div>
+    )
+  return (
+    <div>
+      <Skeleton className="aspect-[4/3]" />
+      <Skeleton className="mt-4 h-3 w-1/3" />
+      <Skeleton className="mt-2 h-7 w-2/3" />
+      <Skeleton className="mt-4 h-4 w-full" />
+    </div>
+  )
+}
