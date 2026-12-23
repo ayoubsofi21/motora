@@ -25,3 +25,91 @@ function Option({ active, onClick, icon: Icon, title, desc, right }) {
   )
 }
 
+export function BuyModal({ car, open, onClose }) {
+  const { user } = useAuth()
+  const { addOrder } = useStore()
+  const toast = useToast()
+  const [step, setStep] = useState(0)
+  const [delivery, setDelivery] = useState('delivery')
+  const [payment, setPayment] = useState('finance')
+  const [address, setAddress] = useState(user?.location || '')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [order, setOrder] = useState(null)
+
+  const close = () => { onClose(); setTimeout(() => { setStep(0); setOrder(null); setError('') }, 250) }
+  const total = car.price + (delivery === 'delivery' ? DELIVERY_FEE : 0)
+
+  const next = async () => {
+    if (step === 0 && delivery === 'delivery' && address.trim().length < 5) return setError('Enter a delivery address or city')
+    setError('')
+    if (step < 1) return setStep(step + 1)
+    setBusy(true)
+    await wait(1100)
+    const o = { id: `ORD-${Math.floor(100000 + Math.random() * 900000)}`, vehicleId: car.id, title: carTitle(car), image: car.thumbs?.[0] || car.image, type: 'Purchase', amount: total, deposit: DEPOSIT, delivery: delivery === 'delivery' ? `Home delivery · ${address}` : `Pickup · ${car.location}`, payment: payment === 'finance' ? 'Financing' : payment === 'wire' ? 'Bank transfer' : 'Card deposit', status: 'Processing', createdAt: new Date().toISOString() }
+    addOrder(o)
+    setOrder(o)
+    setBusy(false)
+    toast('Reservation confirmed — check your dashboard for next steps')
+  }
+
+  return (
+    <Modal open={open} onClose={close} title={order ? null : 'Reserve this car'} size="md">
+      {!user ? (
+        <div className="text-center">
+          <p className="text-muted">Create a free account or sign in to reserve {carTitle(car)} with a refundable deposit.</p>
+          <div className="mt-6 grid grid-cols-2 gap-3">
+            <Button to="/register" variant="outline" state={{ from: `/cars/${car.id}` }}>Create account</Button>
+            <Button to="/login" state={{ from: `/cars/${car.id}` }}>Sign in</Button>
+          </div>
+        </div>
+      ) : order ? (
+        <div className="text-center">
+          <CircleCheck className="mx-auto size-8 text-accent" strokeWidth={1.25} />
+          <h3 className="display mt-5 text-[48px]">You're reserved.</h3>
+          <p className="mt-2 text-sm text-muted">Order {order.id} · {order.title}</p>
+          <p className="mx-auto mt-4 max-w-sm text-sm text-ink-2">A Motora advisor will call you within 2 business hours to finalize {order.payment.toLowerCase()} and schedule {delivery === 'delivery' ? 'delivery' : 'pickup'}.</p>
+          <div className="mt-7 grid grid-cols-2 gap-3">
+            <Button variant="outline" onClick={close}>Keep browsing</Button>
+            <Button to="/dashboard/orders">View order</Button>
+          </div>
+        </div>
+      ) : (
+        <div>
+          <div className="mb-6 flex items-center gap-4 border-y border-line py-3">
+            <img src={car.thumbs?.[0] || car.image} alt="" className="h-14 w-20 object-cover" />
+            <div className="min-w-0 flex-1"><p className="truncate font-display text-[21px] leading-none">{carTitle(car)}</p><p className="text-[12.5px] text-muted">{car.trim} · {car.location}</p></div>
+            <p className="tabular">{formatPrice(car.price)}</p>
+          </div>
+          <div className="mb-6 flex gap-2">{['Delivery', 'Payment'].map((s, i) => <span key={s} className={cn('flex-1 border-t pt-2 text-[11px] uppercase tracking-[0.14em]', i <= step ? 'border-ink text-ink' : 'border-line text-subtle')}>{String(i + 1).padStart(2, '0')} {s}</span>)}</div>
+          {step === 0 ? (
+            <div className="space-y-3">
+              <p className="font-display text-[24px] leading-none">How would you like to receive it?</p>
+              <Option active={delivery === 'delivery'} onClick={() => setDelivery('delivery')} icon={Truck} title="Enclosed home delivery" desc="5–9 business days, fully insured" right={formatPrice(DELIVERY_FEE)} />
+              <Option active={delivery === 'pickup'} onClick={() => setDelivery('pickup')} icon={Warehouse} title={`Pick up in ${car.location}`} desc="Ready within 3 business days" right="Free" />
+              {delivery === 'delivery' && <Input label="Delivery address" value={address} onChange={(e) => { setAddress(e.target.value); setError('') }} placeholder="Street, city, ZIP" error={error} />}
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <p className="font-display text-[24px] leading-none">How will you pay?</p>
+              <Option active={payment === 'finance'} onClick={() => setPayment('finance')} icon={Landmark} title="Finance with Motora partners" desc="Pre-qualify with no impact on your credit score" />
+              <Option active={payment === 'wire'} onClick={() => setPayment('wire')} icon={Landmark} title="Bank transfer" desc="Wire the balance before delivery" />
+              <Option active={payment === 'card'} onClick={() => setPayment('card')} icon={CreditCard} title="Card deposit now" desc="Balance due at handover" />
+              <dl className="mt-5 space-y-2 border-y border-line py-4 text-sm">
+                <div className="flex justify-between"><dt className="text-muted">Vehicle</dt><dd className="tabular">{formatPrice(car.price)}</dd></div>
+                <div className="flex justify-between"><dt className="text-muted">{delivery === 'delivery' ? 'Delivery' : 'Pickup'}</dt><dd className="tabular">{delivery === 'delivery' ? formatPrice(DELIVERY_FEE) : 'Free'}</dd></div>
+                <div className="flex justify-between border-t border-line pt-2 font-display text-[22px]"><dt>Total</dt><dd className="tabular">{formatPrice(total)}</dd></div>
+                <div className="flex justify-between text-[12.5px] text-muted"><dt>Refundable deposit due today</dt><dd className="tabular">{formatPrice(DEPOSIT)}</dd></div>
+              </dl>
+            </div>
+          )}
+          <div className="mt-7 flex gap-3">
+            {step > 0 && <Button variant="outline" onClick={() => setStep(step - 1)} disabled={busy}>Back</Button>}
+            <Button className="flex-1" onClick={next} loading={busy}>{step === 0 ? 'Continue to payment' : `Reserve for ${formatPrice(DEPOSIT)}`}</Button>
+          </div>
+        </div>
+      )}
+    </Modal>
+  )
+}
+
