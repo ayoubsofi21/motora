@@ -70,3 +70,12 @@ export function Breadcrumbs({ items, className }) {
   )
 }
 
+// Spec cell: label above value, separated by hairlines in a grid.
+export function StatPill({ icon: Icon, label, value, className }) {
+  return (
+    <div className={cn('border-t border-line py-3', className)}>
+      <p className="label flex items-center gap-1.5">{Icon && <Icon className="size-3" strokeWidth={1.5} />}{label}</p>
+      <p className="mt-1 truncate text-[15px]">{value}</p>
+    </div>
+  )
+}
