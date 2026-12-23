@@ -21,3 +21,12 @@ const monthly = (price, downPct = 20, term = 60, apr = 6.9) => {
   return r ? (principal * r) / (1 - Math.pow(1 + r, -term)) : principal / term
 }
 
+function Section({ title, children, id }) {
+  return (
+    <section id={id} className="grid gap-6 border-t border-ink/80 pt-6 pb-16 md:grid-cols-4">
+      <h2 className="label pt-1 text-ink-2">{title}</h2>
+      <div className="md:col-span-3">{children}</div>
+    </section>
+  )
+}
+
