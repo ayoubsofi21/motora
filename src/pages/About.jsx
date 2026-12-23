@@ -15,3 +15,22 @@ const PRINCIPLES = [
   ['Run by enthusiasts', 'Our specialists have raced, restored and sold cars for decades. We know what to look for because we’ve owned them.'],
 ]
 
+function Faq() {
+  const [open, setOpen] = useState(0)
+  return (
+    <div className="border-t border-ink/80">
+      {FAQS.map((f, i) => (
+        <div key={f.q} className="border-b border-line">
+          <button onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i} className="flex w-full items-center justify-between gap-4 py-5 text-left">
+            <span className={cn('font-display text-[26px] leading-tight', open === i && 'italic')}>{f.q}</span>
+            <ChevronDown className={cn('size-5 shrink-0 transition-transform', open === i && 'rotate-180')} strokeWidth={1.25} />
+          </button>
+          <div className={cn('grid transition-all duration-500', open === i ? 'grid-rows-[1fr] pb-6' : 'grid-rows-[0fr]')}>
+            <p className="max-w-2xl overflow-hidden text-[15px] leading-relaxed text-muted">{f.a}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
