@@ -69,3 +69,18 @@ export function Textarea({ label, error, hint, className, optional, ...props }) 
   )
 }
 
+export function Checkbox({ label, checked, onChange, className, description }) {
+  return (
+    <label className={cn('flex cursor-pointer items-start gap-3 select-none', className)}>
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
+      <span className="mt-0.5 grid size-[18px] shrink-0 place-items-center rounded-[2px] border border-ink/40 bg-paper transition-colors peer-checked:border-ink peer-checked:bg-ink peer-focus-visible:ring-2 peer-focus-visible:ring-ink/30">
+        <svg viewBox="0 0 12 12" className={cn('size-3 text-paper transition-opacity', checked ? 'opacity-100' : 'opacity-0')}><path d="M2 6.5 4.8 9 10 3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </span>
+      <span className="text-sm text-ink-2">
+        {label}
+        {description && <span className="block text-[12.5px] text-muted">{description}</span>}
+      </span>
+    </label>
+  )
+}
+
