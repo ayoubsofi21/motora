@@ -35,3 +35,16 @@ function Row({ b, ended }) {
   )
 }
 
+export default function Bids() {
+  useDocumentTitle('Active bids')
+  const bids = useMyBids().filter((b) => b.status === 'live')
+  return (
+    <div>
+      <DashHeader title="Active bids" description="Live auctions you're participating in. Updates in real time." action={<Button to="/auctions" variant="outline" size="sm"><Gavel className="size-3.5" /> Find auctions</Button>} />
+      {bids.length === 0 ? (
+        <EmptyState icon={Gavel} title="No active bids" description="Place a bid on a live auction and you'll be able to track it here." action={<Button to="/auctions">Browse live auctions</Button>} />
+      ) : <div className="border-b border-line">{bids.map((b) => <Row key={b.auction.id} b={b} />)}</div>}
+    </div>
+  )
+}
+
