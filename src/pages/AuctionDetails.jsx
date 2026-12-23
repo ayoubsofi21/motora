@@ -42,3 +42,12 @@ function useRivalBidding(auction, user, toast) {
   }, [auction?.id, user, toast]) // eslint-disable-line react-hooks/exhaustive-deps
 }
 
+function Section({ title, children, aside }) {
+  return (
+    <section className="grid gap-6 border-t border-ink/80 pt-6 pb-16 md:grid-cols-4">
+      <div><h2 className="label pt-1 text-ink-2">{title}</h2>{aside}</div>
+      <div className="md:col-span-3">{children}</div>
+    </section>
+  )
+}
+
