@@ -63,3 +63,12 @@ export function applyVehicleQuery(list, f = {}) {
   return out
 }
 
+export async function getVehicles(filters = {}) {
+  await wait()
+  if (shouldFail()) throw new ApiError('We could not reach the inventory service.')
+  const all = applyVehicleQuery(allVehicles(), filters)
+  const pageSize = filters.pageSize || 12
+  const page = Math.max(1, +filters.page || 1)
+  return { items: all.slice((page - 1) * pageSize, page * pageSize), total: all.length, page, pageSize, pages: Math.max(1, Math.ceil(all.length / pageSize)) }
+}
+
