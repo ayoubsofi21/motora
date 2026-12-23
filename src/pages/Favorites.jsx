@@ -57,3 +57,19 @@ export function WatchedAuctions({ compact }) {
   return <div className={`grid gap-x-6 gap-y-12 ${compact ? 'sm:grid-cols-2 xl:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>{auctions.map((a) => <AuctionCard key={a.id} auction={a} />)}</div>
 }
 
+export default function Favorites() {
+  useDocumentTitle('Favorites')
+  const { favorites, watchlist } = useStore()
+  const [tab, setTab] = useState('cars')
+  return (
+    <div className="container-x pt-10">
+      <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Saved' }]} />
+      <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end">
+        <h1 className="display text-[72px] sm:text-[112px] lg:col-span-8">Your garage</h1>
+        <p className="max-w-sm text-[15px] leading-relaxed text-muted lg:col-span-4 lg:justify-self-end">Cars you've saved and lots you're watching. We'll tell you when a price drops or a lot is about to close.</p>
+      </div>
+      <Tabs className="mt-8 mb-10" value={tab} onChange={setTab} options={[{ value: 'cars', label: 'Saved cars', count: favorites.length }, { value: 'auctions', label: 'Watched lots', count: watchlist.length }]} />
+      {tab === 'cars' ? <SavedVehicles /> : <WatchedAuctions />}
+    </div>
+  )
+}
