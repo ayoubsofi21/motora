@@ -331,3 +331,19 @@ function Voices() {
   )
 }
 
+export default function Home() {
+  useDocumentTitle('')
+  return (
+    <>
+      <Hero />
+      <SearchBand />
+      <FeaturedLots />
+      <ClosingSoon />
+      <Collections />
+      <Brands />
+      <Recent />
+      <SellBand />
+      <Voices />
+    </>
+  )
+}
