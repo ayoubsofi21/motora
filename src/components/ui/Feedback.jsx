@@ -28,3 +28,19 @@ export function ErrorState({ title = 'Something went wrong', error, onRetry, cla
   )
 }
 
+// Small uppercase tags, square-cornered.
+export function Badge({ tone = 'neutral', className, children }) {
+  const tones = {
+    neutral: 'bg-sunken text-ink-2',
+    dark: 'bg-ink text-paper',
+    paper: 'bg-paper/95 text-ink',
+    accent: 'bg-accent text-paper',
+    live: 'bg-live text-paper',
+    success: 'bg-success/12 text-success',
+    warn: 'bg-warn/15 text-warn',
+    danger: 'bg-live/12 text-live',
+    outline: 'border border-current/40',
+  }
+  return <span className={cn('inline-flex items-center gap-1.5 rounded-[2px] px-2 py-1 text-[10.5px] font-semibold uppercase tracking-[0.12em]', tones[tone], className)}>{children}</span>
+}
+
