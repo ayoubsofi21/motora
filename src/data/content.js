@@ -7,3 +7,9 @@ export const BRANDS = [
   { name: 'Toyota', country: 'Japan' }, { name: 'Rolls-Royce', country: 'UK' }, { name: 'Bentley', country: 'UK' },
 ]
 
+export const TESTIMONIALS = [
+  { name: 'Marcus Hale', role: 'Bought a 911 GT3', quote: 'The inspection report was more detailed than anything my dealer ever gave me. Car arrived exactly as described — enclosed transport, on the day promised.', rating: 5 },
+  { name: 'Priya Raman', role: 'Sold a Model S Plaid', quote: 'Listed on a Tuesday, had three serious offers by Thursday. The pricing guidance was spot-on and the payout cleared in two days.', rating: 5 },
+  { name: 'Diego Alvarez', role: 'Won an auction', quote: 'Live bidding felt fair and transparent — reserve status, full history, and the anti-sniping extension meant no last-second surprises.', rating: 5 },
+]
+
