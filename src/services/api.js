@@ -152,3 +152,26 @@ export async function register({ name, email, password }) {
   return publicUser(u)
 }
 
+export async function updateProfile(id, patch) {
+  await wait(600)
+  const list = users().map((u) => (u.id === id ? { ...u, ...patch } : u))
+  storage.set('users', list)
+  return publicUser(list.find((u) => u.id === id))
+}
+
+export async function requestPasswordReset(email) {
+  await wait(900)
+  return { sent: true, email }
+}
+
+/* ---------------- misc ---------------- */
+
+export async function submitContact(payload) {
+  await wait(900)
+  return { ticket: `MT-${Math.floor(100000 + Math.random() * 900000)}`, ...payload }
+}
+
+export async function subscribeNewsletter(email) {
+  await wait(600)
+  return { email }
+}
