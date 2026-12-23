@@ -32,3 +32,38 @@ function PageLoader() {
   )
 }
 
+export default function App() {
+  return (
+    <>
+      <ScrollToTop />
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="cars" element={<Marketplace />} />
+            <Route path="cars/:id" element={<CarDetails />} />
+            <Route path="auctions" element={<Auctions />} />
+            <Route path="auctions/:id" element={<AuctionDetails />} />
+            <Route path="favorites" element={<Favorites />} />
+            <Route path="sell" element={<RequireAuth><SellCar /></RequireAuth>} />
+            <Route path="about" element={<About />} />
+            <Route path="contact" element={<Contact />} />
+            <Route path="dashboard" element={<RequireAuth><DashboardLayout /></RequireAuth>}>
+              <Route index element={<Overview />} />
+              <Route path="profile" element={<Profile />} />
+              <Route path="listings" element={<Listings />} />
+              <Route path="orders" element={<Orders />} />
+              <Route path="bids" element={<Bids />} />
+              <Route path="history" element={<AuctionHistory />} />
+              <Route path="favorites" element={<DashFavorites />} />
+            </Route>
+            <Route path="*" element={<NotFound />} />
+          </Route>
+          <Route path="login" element={<GuestOnly><Login /></GuestOnly>} />
+          <Route path="register" element={<GuestOnly><Register /></GuestOnly>} />
+          <Route path="forgot-password" element={<GuestOnly><ForgotPassword /></GuestOnly>} />
+        </Routes>
+      </Suspense>
+    </>
+  )
+}
