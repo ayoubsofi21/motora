@@ -42,3 +42,17 @@ export function parseQuery(input) {
   return f
 }
 
+export function describeFilters(f) {
+  const out = []
+  if (f.make) out.push(f.model ? `${f.make} ${f.model}` : f.make)
+  if (f.color) out.push(`${COLOR_LABEL[f.color]} paint`)
+  ;['body', 'fuel', 'transmission', 'condition'].forEach((k) => f[k]?.forEach((v) => out.push(v)))
+  if (f.maxPrice) out.push(`Under $${f.maxPrice.toLocaleString()}`)
+  if (f.minPrice) out.push(`Over $${f.minPrice.toLocaleString()}`)
+  if (f.minYear) out.push(`${f.minYear} or newer`)
+  if (f.maxMileage) out.push(`< ${f.maxMileage.toLocaleString()} mi`)
+  if (f.deals) out.push('Price drops')
+  if (f.q) out.push(`“${f.q}”`)
+  return out
+}
+
