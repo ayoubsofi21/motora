@@ -6,3 +6,9 @@ const BODY = { suv: 'SUV', suvs: 'SUV', coupe: 'Coupe', coupes: 'Coupe', sedan: 
 const FUEL = { electric: 'Electric', ev: 'Electric', evs: 'Electric', hybrid: 'Hybrid', phev: 'Hybrid', diesel: 'Diesel', petrol: 'Petrol', gas: 'Petrol', gasoline: 'Petrol' }
 const TRANS = { manual: 'Manual', stick: 'Manual', automatic: 'Automatic', auto: 'Automatic' }
 const COLORS = { red: 'oxblood', burgundy: 'oxblood', yellow: 'ochre', gold: 'ochre', orange: 'rust', black: 'espresso', white: 'bone', grey: 'stone', gray: 'stone', silver: 'stone', blue: 'slate', green: 'olive' }
+const COND = { new: 'New', certified: 'Certified', cpo: 'Certified', used: 'Used' }
+
+const money = (n, unit) => Math.round(parseFloat(n.replace(/,/g, '')) * (unit === 'k' ? 1000 : unit === 'm' ? 1_000_000 : 1))
+
+export const COLOR_LABEL = { oxblood: 'Red', ochre: 'Yellow', rust: 'Orange', espresso: 'Black', bone: 'White', stone: 'Grey', slate: 'Blue', olive: 'Green' }
+
