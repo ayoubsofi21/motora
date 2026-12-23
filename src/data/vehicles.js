@@ -54,3 +54,12 @@ const RAW = [
 const CITIES = { s1: 'Los Angeles, CA', s2: 'Miami, FL', s3: 'Austin, TX', s4: 'Seattle, WA', s5: 'Chicago, IL', s6: 'New York, NY' }
 const DAY = 86_400_000
 
+function describe(v) {
+  const usage = v.mileage < 100 ? 'brand new and ready for delivery' : v.mileage < 8000 ? 'barely run-in' : 'carefully driven and fully serviced'
+  return [
+    `This ${v.year} ${v.make} ${v.model} ${v.trim} in ${v.color} is ${usage}. Powered by the ${v.engine} producing ${v.horsepower} hp, it reaches 60 mph in ${v.acceleration} seconds and sends power through ${v.transmission === 'Manual' ? 'a precise manual gearbox' : 'a smooth automatic transmission'} to ${v.drivetrain === 'AWD' ? 'all four wheels' : v.drivetrain === 'RWD' ? 'the rear wheels' : 'the front wheels'}.`,
+    `The car comes with a clean title, ${v.owners === 1 ? 'one previous owner' : `${v.owners} previous owners`} and a complete service history. Our inspection team verified ${v.inspectionPoints} points, including paint depth, tire tread, brake wear and an OBD diagnostic scan — the full report is available on request.`,
+    `Delivery can be arranged nationwide in fully enclosed transport. Financing and trade-in options are available through Motora's partner network.`,
+  ]
+}
+
