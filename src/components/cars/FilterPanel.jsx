@@ -21,3 +21,22 @@ function Group({ title, children, right }) {
   )
 }
 
+function DualRange({ min, max, step, value, onChange, format }) {
+  const [lo, hi] = value
+  const pct = (v) => ((v - min) / (max - min)) * 100
+  return (
+    <div>
+      <div className="relative h-6">
+        <div className="absolute top-1/2 h-px w-full -translate-y-1/2 bg-line" />
+        <div className="absolute top-1/2 h-[2px] -translate-y-1/2 bg-ink" style={{ left: `${pct(lo)}%`, right: `${100 - pct(hi)}%` }} />
+        <input aria-label="Minimum" type="range" className="range" min={min} max={max} step={step} value={lo} onChange={(e) => onChange([Math.min(+e.target.value, hi - step), hi])} />
+        <input aria-label="Maximum" type="range" className="range" min={min} max={max} step={step} value={hi} onChange={(e) => onChange([lo, Math.max(+e.target.value, lo + step)])} />
+      </div>
+      <div className="mt-2 flex justify-between text-[13px] text-ink-2 tabular">
+        <span>{format(lo)}</span>
+        <span>{hi >= max ? `${format(max)}+` : format(hi)}</span>
+      </div>
+    </div>
+  )
+}
+
