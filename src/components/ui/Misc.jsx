@@ -36,3 +36,20 @@ export function Tabs({ options, value, onChange, className }) {
 }
 export const Segmented = Tabs
 
+export function Pagination({ page, pages, onChange }) {
+  if (pages <= 1) return null
+  return (
+    <nav aria-label="Pagination" className="mt-14 flex items-center justify-between border-t border-ink/80 pt-5">
+      <button className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] disabled:opacity-30" disabled={page === 1} onClick={() => onChange(page - 1)} aria-label="Previous page"><ArrowLeft className="size-4" strokeWidth={1.5} /> Prev</button>
+      <div className="flex gap-1">
+        {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
+          <button key={n} onClick={() => onChange(n)} aria-current={n === page ? 'page' : undefined} className={cn('grid size-9 place-items-center font-display text-xl transition', n === page ? 'text-ink' : 'text-subtle hover:text-ink')}>
+            {String(n).padStart(2, '0')}
+          </button>
+        ))}
+      </div>
+      <button className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] disabled:opacity-30" disabled={page === pages} onClick={() => onChange(page + 1)} aria-label="Next page">Next <ArrowRight className="size-4" strokeWidth={1.5} /></button>
+    </nav>
+  )
+}
+
