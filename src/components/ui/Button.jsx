@@ -21,3 +21,18 @@ const SIZES = {
   iconSm: 'size-9 justify-center',
 }
 
+export default function Button({ variant = 'primary', size = 'md', to, href, loading, className, children, disabled, type = 'button', ...props }) {
+  const classes = cn(
+    'inline-flex shrink-0 items-center justify-center rounded-[2px] font-semibold uppercase tracking-[0.14em] whitespace-nowrap transition-colors duration-300 disabled:cursor-not-allowed',
+    VARIANTS[variant], SIZES[size], className,
+  )
+  const content = (
+    <>
+      {loading && <LoaderCircle className="size-3.5 animate-spin" />}
+      {children}
+    </>
+  )
+  if (to) return <Link to={to} className={classes} {...props}>{content}</Link>
+  if (href) return <a href={href} className={classes} {...props}>{content}</a>
+  return <button type={type} className={classes} disabled={disabled || loading} {...props}>{content}</button>
+}
