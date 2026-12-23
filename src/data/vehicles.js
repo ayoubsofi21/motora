@@ -63,3 +63,29 @@ function describe(v) {
   ]
 }
 
+export const vehicles = RAW.map((r, i) => {
+  const [id, make, model, trim, year, price, mileage, fuel, transmission, condition, body, color, engine, horsepower, acceleration, drivetrain, sellerId, photo, extra] = r
+  const v = {
+    id, make, model, trim, year, price, mileage, fuel, transmission, condition, body, color, engine, horsepower, acceleration, drivetrain, sellerId,
+    location: CITIES[sellerId],
+    image: img(photo, 900),
+    images: galleryOf(photo, 1600, 1000),
+    thumbs: galleryOf(photo, 240, 150, 60),
+    featured: !!extra.featured,
+    originalPrice: extra.originalPrice ?? null,
+    owners: condition === 'New' ? 0 : (i % 3) + 1,
+    accidentFree: i % 7 !== 3,
+    inspectionPoints: 150 + (i % 4) * 10,
+    seats: body === 'Coupe' || body === 'Convertible' ? (horsepower > 500 ? 2 : 4) : body === 'SUV' && extra.f.includes('utility') ? 7 : 5,
+    doors: body === 'Coupe' || body === 'Convertible' ? 2 : 4,
+    vin: `•••••••••••${String(48213 + i * 731).padStart(6, '0')}`,
+    listedAt: new Date(Date.now() - ((i * 37) % 29) * DAY - (2 + (i % 5)) * 3_600_000 - i * 17 * 60_000).toISOString(),
+    views: 300 + ((i * 977) % 4200),
+    features: extra.f.flatMap((k) => FEATURES[k]),
+    tone: toneFor(color),
+    hero: img(photo, 2000, 80),
+  }
+  v.description = describe(v)
+  return v
+})
+
