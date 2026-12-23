@@ -13,3 +13,11 @@ const VARIANTS = {
   danger: 'bg-live text-paper hover:bg-accent-deep disabled:bg-live/40',
   link: 'text-ink underline decoration-ink/30 underline-offset-[6px] hover:decoration-ink !px-0 !h-auto',
 }
+const SIZES = {
+  sm: 'h-9 px-4 text-[11px] gap-2',
+  md: 'h-11 px-6 text-[11.5px] gap-2',
+  lg: 'h-[52px] px-8 text-[12px] gap-2.5',
+  icon: 'size-11 justify-center',
+  iconSm: 'size-9 justify-center',
+}
+
