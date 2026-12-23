@@ -94,3 +94,25 @@ export function getVehicleSync(id) {
 
 /* ---------------- listings (sell a car) ---------------- */
 
+export async function createListing(data, user) {
+  await wait(1100)
+  const id = `${data.make}-${data.model}-${data.year}-${Date.now().toString(36)}`.toLowerCase().replace(/[^a-z0-9-]+/g, '-')
+  const listing = {
+    id,
+    make: data.make, model: data.model, trim: data.trim || 'Base', year: +data.year, price: +data.price, mileage: +data.mileage,
+    fuel: data.fuel, transmission: data.transmission, condition: data.condition, body: data.body, color: data.color,
+    engine: data.engine || '—', horsepower: +data.horsepower || 0, acceleration: +data.acceleration || 0, drivetrain: data.drivetrain,
+    location: data.location, image: data.images[0], hero: data.images[0], images: data.images, thumbs: data.images, tone: toneFor(data.color),
+    featured: false, originalPrice: null, owners: +data.owners || 1, accidentFree: data.accidentFree, inspectionPoints: 0,
+    seats: 5, doors: 4, vin: data.vin ? `•••••••••••${data.vin.slice(-6)}` : '—', listedAt: new Date().toISOString(), views: 0,
+    features: data.features, description: data.description.split(/\n+/).filter(Boolean),
+    ownerId: user.id, status: 'active',
+    seller: { id: user.id, name: user.name, type: 'Private seller', location: data.location, rating: 5, reviews: 0, verified: false, since: new Date().getFullYear(), phone: data.phone || user.phone || '—', email: user.email, responseTime: 'New on Motora', avatar: user.name.split(' ').map((p) => p[0]).join('').slice(0, 2).toUpperCase() },
+  }
+  const listings = getUserListings()
+  if (!storage.set('listings', [listing, ...listings])) {
+    throw new ApiError('Your photos are too large to save in this demo. Try fewer or smaller images.', 413)
+  }
+  return listing
+}
+
