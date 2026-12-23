@@ -179,3 +179,17 @@ function FeaturedLots() {
   )
 }
 
+/* ---------------- Closing soon ---------------- */
+function ClosingSoon() {
+  const auctions = useAuctions()
+  const now = useNow()
+  const list = useMemo(() => auctions.filter((a) => auctionStatus(a, now) === 'live' && !HERO_LOTS.includes(a.id) && !FEATURED_LOTS.includes(a.id)).sort((x, y) => x.endsAt - y.endsAt).slice(0, 3), [auctions]) // eslint-disable-line react-hooks/exhaustive-deps
+  if (!list.length) return null
+  return (
+    <section className="container-x mt-28">
+      <SectionHeader index="02" eyebrow={<span className="inline-flex items-center gap-2"><LiveDot className="text-live" /> Closing soon</span>} title="Final hours" action={<Button to="/auctions?status=ending" variant="link">Ending soonest</Button>} />
+      <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{list.map((a) => <AuctionCard key={a.id} auction={a} />)}</div>
+    </section>
+  )
+}
+
