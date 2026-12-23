@@ -42,3 +42,21 @@ export const Input = forwardRef(function Input({ label, error, hint, icon: Icon,
   )
 })
 
+export function Select({ label, error, hint, options, placeholder, className, optional, ...props }) {
+  const id = useId()
+  return (
+    <Wrap id={id} label={label} error={error} hint={hint} className={className} optional={optional}>
+      <div className="relative">
+        <select id={id} aria-invalid={!!error} className={cn(base, 'h-12 appearance-none pr-10', error ? 'border-live' : 'border-line', !props.value && 'text-subtle')} {...props}>
+          {placeholder !== undefined && <option value="">{placeholder}</option>}
+          {options.map((o) => {
+            const opt = typeof o === 'object' ? o : { value: o, label: o }
+            return <option key={opt.value} value={opt.value} className="text-ink">{opt.label}</option>
+          })}
+        </select>
+        <ChevronDown className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-muted" strokeWidth={1.5} />
+      </div>
+    </Wrap>
+  )
+}
+
