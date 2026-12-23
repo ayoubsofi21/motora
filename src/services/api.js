@@ -136,3 +136,19 @@ function users() {
 }
 const publicUser = ({ password, ...u }) => u
 
+export async function login({ email, password }) {
+  await wait(700)
+  const u = users().find((x) => x.email.toLowerCase() === email.toLowerCase())
+  if (!u || u.password !== password) throw new ApiError('Email or password is incorrect.', 401)
+  return publicUser(u)
+}
+
+export async function register({ name, email, password }) {
+  await wait(800)
+  const list = users()
+  if (list.some((x) => x.email.toLowerCase() === email.toLowerCase())) throw new ApiError('An account with this email already exists.', 409)
+  const u = { id: `u-${Date.now().toString(36)}`, name, email, password, phone: '', location: '', bio: '', memberSince: new Date().toISOString() }
+  storage.set('users', [...list, u])
+  return publicUser(u)
+}
+
