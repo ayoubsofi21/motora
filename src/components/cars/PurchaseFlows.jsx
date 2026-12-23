@@ -161,3 +161,38 @@ export function OfferModal({ car, open, onClose }) {
   )
 }
 
+export function ContactSellerModal({ car, seller, open, onClose }) {
+  const { user } = useAuth()
+  const toast = useToast()
+  const [v, setV] = useState({ name: user?.name || '', email: user?.email || '', phone: user?.phone || '', message: `Hi, I'm interested in the ${carTitle(car)}. Is it still available?` })
+  const [errors, setErrors] = useState({})
+  const [busy, setBusy] = useState(false)
+  const set = (k) => (e) => { setV({ ...v, [k]: e.target.value }); setErrors({ ...errors, [k]: '' }) }
+
+  const submit = async (e) => {
+    e.preventDefault()
+    const errs = validate(v, { name: [rules.required('Name')], email: [rules.required('Email'), rules.email()], phone: [rules.phone()], message: [rules.required('Message'), rules.minLength(10, 'Message')] })
+    setErrors(errs)
+    if (Object.keys(errs).length) return
+    setBusy(true)
+    await wait(900)
+    setBusy(false)
+    toast(`Message sent to ${seller.name}. ${seller.responseTime}.`)
+    onClose()
+  }
+
+  return (
+    <Modal open={open} onClose={onClose} title={`Message ${seller.name}`}>
+      <form onSubmit={submit} noValidate className="space-y-4">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Input label="Full name" value={v.name} onChange={set('name')} error={errors.name} autoComplete="name" />
+          <Input label="Email" type="email" value={v.email} onChange={set('email')} error={errors.email} autoComplete="email" />
+        </div>
+        <Input label="Phone" optional value={v.phone} onChange={set('phone')} error={errors.phone} autoComplete="tel" />
+        <Textarea label="Message" value={v.message} onChange={set('message')} error={errors.message} />
+        <p className="text-[12.5px] text-muted">By sending, you agree to share your contact details with this seller. <Link to="/about" className="underline">Privacy</Link></p>
+        <Button type="submit" className="w-full" size="lg" loading={busy}>Send message</Button>
+      </form>
+    </Modal>
+  )
+}
