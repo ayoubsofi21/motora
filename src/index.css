@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Motora — editorial design system
+   Warm beige canvas · dark-brown ink · muted oxblood accent
+   Serif display (Instrument Serif) + Inter for UI.
+   Hairline rules instead of boxed cards; near-square corners.
+   Every vehicle carries a `tone` (bg/fg) derived from its paint.
+------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+
+  --color-canvas: #ede5d8;
+  --color-paper: #f6f1e8;
+  --color-surface: #f6f1e8;
+  --color-sunken: #e3d9ca;
+  --color-ink: #2a1d16;
+  --color-ink-2: #4b3a2f;
+  --color-espresso: #1b1310;
+  --color-muted: #7b695b;
+  --color-subtle: #a5968a;
+  --color-line: #d6c8b5;
+  --color-line-dark: rgb(246 241 232 / 0.16);
+  --color-accent: #9b3a2b;
+  --color-accent-deep: #7f2d21;
+  --color-sand: #e7d4b9;
+  --color-live: #b8432f;
+  --color-success: #56703f;
+  --color-warn: #a9772a;
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.9s ease both;
+  --animate-pulse-dot: pulse-dot 1.6s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-flash: flash 1s ease-out;
+  --animate-progress: progress linear both;
+  --animate-ken: ken 9s ease-out both;
+
+  @keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  @keyframes shimmer { from { background-position: -400px 0; } to { background-position: 400px 0; } }
+  @keyframes flash { 0% { color: var(--color-accent); } 100% { color: inherit; } }
+  @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes ken { from { transform: scale(1.06); } to { transform: scale(1); } }
+}
+
