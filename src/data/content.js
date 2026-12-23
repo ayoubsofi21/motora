@@ -13,3 +13,10 @@ export const TESTIMONIALS = [
   { name: 'Diego Alvarez', role: 'Won an auction', quote: 'Live bidding felt fair and transparent — reserve status, full history, and the anti-sniping extension meant no last-second surprises.', rating: 5 },
 ]
 
+export const TEAM = [
+  { name: 'Elena Vasquez', role: 'Co-founder & CEO', photo: img('1494790108377-be9c29b29330', 400) },
+  { name: 'James Whitaker', role: 'Head of Inspections', photo: img('1500648767791-00dcc994a43e', 400) },
+  { name: 'Aiko Tanaka', role: 'Auction Operations', photo: img('1438761681033-6461ffad8d80', 400) },
+  { name: 'Omar Haddad', role: 'Head of Product', photo: img('1507003211169-0a1dd7228f2d', 400) },
+]
+
