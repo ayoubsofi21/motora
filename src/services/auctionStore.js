@@ -61,3 +61,16 @@ function commit(id, bid) {
   emit()
 }
 
+export async function placeBid(id, amount, user) {
+  await new Promise((r) => setTimeout(r, 650))
+  const a = auctionStore.get(id)
+  if (!a) throw new Error('Auction not found.')
+  const status = auctionStatus(a)
+  if (status === 'upcoming') throw new Error('Bidding has not opened yet.')
+  if (status === 'ended') throw new Error('This auction has ended.')
+  if (amount < minNextBid(a)) throw new Error(`Bid must be at least $${minNextBid(a).toLocaleString()}.`)
+  const bid = { id: `${id}-u${Date.now()}`, bidder: user.name, userId: user.id, amount, at: Date.now(), mine: true }
+  commit(id, bid)
+  return bid
+}
+
