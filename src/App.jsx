@@ -21,3 +21,14 @@ const Profile = lazy(() => import('./pages/dashboard/Profile'))
 const Listings = lazy(() => import('./pages/dashboard/Listings'))
 const Orders = lazy(() => import('./pages/dashboard/Orders'))
 const Bids = lazy(() => import('./pages/dashboard/Bids'))
+const AuctionHistory = lazy(() => import('./pages/dashboard/Bids').then((m) => ({ default: m.AuctionHistory })))
+const DashFavorites = lazy(() => import('./pages/dashboard/DashFavorites'))
+
+function PageLoader() {
+  return (
+    <div className="grid min-h-[60vh] place-items-center" aria-label="Loading">
+      <span className="size-8 animate-spin rounded-full border-[3px] border-line border-t-ink" />
+    </div>
+  )
+}
+
