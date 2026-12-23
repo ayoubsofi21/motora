@@ -30,3 +30,22 @@ Tokens and utilities (`label`, `display`, `container-x`) are defined in `src/ind
 
 **Smart search** (`src/lib/smartSearch.js`) turns phrases like "manual porsche under 150k" or "red coupe 2020+" into marketplace filters and shows how it read them before you submit.
 
+## Structure
+
+```
+src/
+  data/          mock vehicles, auctions, sellers, content, image helpers
+  services/      api.js (async mock REST), auctionStore.js (live bids), storage.js
+  context/       Auth, Store (favorites, watchlist, orders), Toast
+  hooks/         useAsync, useNow (shared 1s ticker), useAuctions, useMyBids
+  lib/           formatting, validation, image compression
+  components/
+    ui/          Button, Field (Input/Select/Textarea/Checkbox/Chip), Modal, Feedback, Misc
+    layout/      Navbar, Footer, Layout + route guards
+    cars/        CarCard, FilterPanel, Gallery, PhotoUploader, purchase/offer/contact modals
+    auctions/    AuctionCard, Countdown, BidPanel, BidHistory
+    dashboard/   DashboardLayout
+  pages/         Home, Marketplace, CarDetails, Auctions, AuctionDetails, Favorites,
+                 SellCar, About, Contact, NotFound, auth/*, dashboard/*
+```
+
