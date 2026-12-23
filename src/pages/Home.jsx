@@ -202,3 +202,41 @@ const COLLECTIONS = [
   { title: 'Reduced this week', note: 'Sellers who moved on price', query: { deals: true }, to: '/cars?deals=1' },
 ]
 
+function Collections() {
+  const data = useMemo(() => COLLECTIONS.map((c) => {
+    const list = applyVehicleQuery(vehicles, { ...c.query, sort: 'price-desc' })
+    return { ...c, count: list.length, cover: list[0] }
+  }), [])
+  const [active, setActive] = useState(0)
+  const cur = data[active]
+  return (
+    <section className="container-x mt-28">
+      <SectionHeader index="03" eyebrow="Collections" title="Curated by our specialists" />
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <ul className="lg:col-span-7">
+          {data.map((c, k) => (
+            <li key={c.title} onMouseEnter={() => setActive(k)} onFocus={() => setActive(k)}>
+              <Link to={c.to} className="group grid grid-cols-[40px_1fr_auto] items-baseline gap-4 border-b border-line py-6 first:border-t">
+                <span className="text-[12px] text-muted tabular">{pad(k + 1)}</span>
+                <span>
+                  <span className={cn('block font-display text-[40px] leading-none transition sm:text-[56px]', active === k ? 'italic text-ink' : 'text-ink/55')}>{c.title}</span>
+                  <span className="mt-2 block text-[13px] text-muted">{c.note}</span>
+                </span>
+                <span className="flex items-center gap-2 text-[12px] text-muted tabular">{c.count} cars <ArrowUpRight className="size-4 transition group-hover:text-ink" strokeWidth={1.25} /></span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden lg:col-span-5 lg:block">
+          <div className="sticky top-28">
+            <div className="relative aspect-[4/5] overflow-hidden transition-colors duration-700" style={{ backgroundColor: cur.cover?.tone.bg }}>
+              {data.map((c, k) => c.cover && <img key={c.title} src={img(c.cover.hero.match(/photo-([^?]+)/)[1], 1000)} alt="" className={cn('absolute inset-0 size-full object-cover transition-opacity duration-700', k === active ? 'opacity-100' : 'opacity-0')} />)}
+            </div>
+            {cur.cover && <p className="mt-3 text-[12px] text-muted">Pictured: {cur.cover.year} {cur.cover.make} {cur.cover.model} {cur.cover.trim} — {formatPrice(cur.cover.price)}</p>}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
