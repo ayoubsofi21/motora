@@ -44,3 +44,11 @@ export function Badge({ tone = 'neutral', className, children }) {
   return <span className={cn('inline-flex items-center gap-1.5 rounded-[2px] px-2 py-1 text-[10.5px] font-semibold uppercase tracking-[0.12em]', tones[tone], className)}>{children}</span>
 }
 
+export function LiveDot({ className }) {
+  return <span className={cn('inline-block size-1.5 animate-pulse-dot rounded-full bg-current', className)} />
+}
+
+export function Avatar({ initials, size = 'md', className }) {
+  const s = { sm: 'size-8 text-[13px]', md: 'size-11 text-base', lg: 'size-16 text-2xl', xl: 'size-24 text-4xl' }[size]
+  return <span className={cn('grid shrink-0 place-items-center rounded-full bg-ink font-display text-sand', s, className)}>{initials}</span>
+}
