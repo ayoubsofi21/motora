@@ -25,3 +25,92 @@ const FEATURED_LOTS = ['lot-1044', 'lot-1050', 'lot-1047']
 const SLIDE_MS = 8000
 const pad = (n) => String(n).padStart(2, '0')
 
+/* ---------------- Hero: full-screen, colour follows the car ---------------- */
+function Hero() {
+  const auctions = useAuctions()
+  const now = useNow()
+  const slides = HERO_LOTS.map((id) => auctions.find((a) => a.id === id)).filter((a) => a && auctionStatus(a, now) !== 'ended')
+  const [i, setI] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const n = slides.length
+  const a = slides[i % Math.max(n, 1)]
+  useHeroTone(a?.tone)
+
+  useEffect(() => {
+    if (paused || n < 2) return
+    const t = setTimeout(() => setI((x) => (x + 1) % n), SLIDE_MS)
+    return () => clearTimeout(t)
+  }, [i, paused, n])
+
+  if (!a) return null
+  const status = auctionStatus(a, now)
+  const t = a.tone
+
+  return (
+    <section
+      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+      style={{ backgroundColor: t.bg, color: t.fg }}
+      className="relative overflow-hidden transition-colors duration-[1400ms] ease-out"
+      aria-roledescription="carousel" aria-label="Featured auctions"
+    >
+      <div className="container-x flex min-h-[100svh] flex-col pt-[104px] pb-6">
+        <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.16em]" style={{ color: t.muted }}>
+          <span>Featured lot · No. {a.lot}</span>
+          <span className="flex items-center gap-2">{status === 'live' ? <><LiveDot /> Bidding open</> : 'Preview — opens soon'}</span>
+        </div>
+
+        <div className="grid flex-1 items-center gap-8 py-8 lg:grid-cols-12 lg:gap-6">
+          <div key={a.id + 't'} className="relative z-10 animate-fade-up lg:col-span-5">
+            <p className="font-display text-[26px] italic leading-none" style={{ color: t.muted }}>{a.year} {a.make}</p>
+            <h1 className="display mt-3 text-[clamp(64px,10.5vw,176px)]">{a.model}</h1>
+            <p className="mt-2 font-display text-[34px] italic leading-none">{a.trim}</p>
+            <p className="mt-8 max-w-sm text-[15px] leading-relaxed" style={{ color: t.muted }}>
+              {formatMileage(a.mileage)} · {a.engine} · {a.horsepower} hp. Offered from {a.location.split(',')[0]} with full history and a 200-point inspection.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Button to={`/auctions/${a.id}`} variant="inverse" size="lg" style={{ color: t.bg === '#d9cfc0' ? undefined : t.deep }}>{status === 'live' ? 'Place a bid' : 'Preview lot'}</Button>
+              <Button to="/auctions" variant="glass" size="lg">All auctions</Button>
+            </div>
+          </div>
+          <div className="relative lg:col-span-7 lg:-mr-10">
+            <div key={a.id} className="relative aspect-[4/3] animate-fade-in overflow-hidden lg:aspect-auto lg:h-[64vh]">
+              <img src={a.hero} alt={a.title} className="size-full animate-ken object-cover" />
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-y-5 border-t pt-5 md:grid-cols-12" style={{ borderColor: t.muted }}>
+          <div className="md:col-span-3">
+            <p className="label" style={{ color: t.muted }}>{status === 'live' ? 'Current bid' : 'Starting bid'}</p>
+            <p className="mt-1 font-display text-[40px] leading-none tabular">{formatPrice(currentBid(a))}</p>
+          </div>
+          <div className="md:col-span-3">
+            <p className="label" style={{ color: t.muted }}>{status === 'live' ? 'Closes in' : 'Opens in'}</p>
+            <CountdownText target={status === 'live' ? a.endsAt : a.startsAt} className="mt-1 block font-display text-[40px] leading-none" />
+          </div>
+          <div className="hidden md:col-span-2 md:block">
+            <p className="label" style={{ color: t.muted }}>Bids · Watching</p>
+            <p className="mt-1 font-display text-[40px] leading-none tabular">{a.bids.length}<span style={{ color: t.muted }}> / </span>{a.watchers}</p>
+          </div>
+          <div className="col-span-2 flex items-end justify-between gap-6 md:col-span-4 md:justify-end">
+            <div className="flex flex-1 gap-2 md:max-w-48">
+              {slides.map((s, k) => (
+                <button key={s.id} onClick={() => setI(k)} aria-label={`Show ${s.title}`} aria-current={k === i} className="relative h-6 flex-1">
+                  <span className="absolute inset-x-0 top-1/2 h-px opacity-30" style={{ backgroundColor: t.fg }} />
+                  {k === i && <span key={`${i}${paused}`} className="absolute inset-x-0 top-1/2 h-px origin-left animate-progress" style={{ backgroundColor: t.fg, animationDuration: `${SLIDE_MS}ms`, animationPlayState: paused ? 'paused' : 'running' }} />}
+                  {k < i && <span className="absolute inset-x-0 top-1/2 h-px" style={{ backgroundColor: t.fg }} />}
+                </button>
+              ))}
+            </div>
+            <span className="text-[12px] tabular" style={{ color: t.muted }}>{pad(i + 1)} / {pad(n)}</span>
+            <div className="flex gap-1">
+              <button onClick={() => setI((i - 1 + n) % n)} aria-label="Previous lot" className="grid size-10 place-items-center rounded-full border border-current/30 hover:bg-current/10"><ArrowLeft className="size-4" strokeWidth={1.5} /></button>
+              <button onClick={() => setI((i + 1) % n)} aria-label="Next lot" className="grid size-10 place-items-center rounded-full border border-current/30 hover:bg-current/10"><ArrowRight className="size-4" strokeWidth={1.5} /></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
