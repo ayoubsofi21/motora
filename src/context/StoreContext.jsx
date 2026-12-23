@@ -37,3 +37,4 @@ export function StoreProvider({ children }) {
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>
 }
 
+export const useStore = () => useContext(StoreContext)
