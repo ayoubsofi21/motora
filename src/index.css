@@ -46,3 +46,15 @@
   @keyframes ken { from { transform: scale(1.06); } to { transform: scale(1); } }
 }
 
+@layer base {
+  html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+  body { @apply bg-canvas text-ink font-sans; }
+  h1, h2, h3 { @apply font-display font-normal; letter-spacing: -0.01em; }
+  /* if a photo fails, show the tinted frame instead of alt text (still read by screen readers) */
+  img { color: transparent; }
+  ::selection { background: var(--color-accent); color: var(--color-paper); }
+  input, select, textarea, button { font: inherit; }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+  :focus-visible { outline: 1.5px solid currentColor; outline-offset: 3px; }
+}
+
