@@ -116,3 +116,23 @@ export async function createListing(data, user) {
   return listing
 }
 
+export async function updateListingStatus(id, status) {
+  await wait(250)
+  storage.set('listings', getUserListings().map((l) => (l.id === id ? { ...l, status } : l)))
+}
+
+export async function deleteListing(id) {
+  await wait(250)
+  storage.set('listings', getUserListings().filter((l) => l.id !== id))
+}
+
+/* ---------------- auth ---------------- */
+
+const DEMO_USER = { id: 'u-demo', name: 'Alex Morgan', email: 'demo@motora.com', password: 'Demo1234', phone: '+1 (415) 555-0123', location: 'San Francisco, CA', memberSince: '2023-04-12T00:00:00.000Z', bio: 'Weekend track-day regular and recovering Porsche addict.' }
+
+function users() {
+  const list = storage.get('users', [])
+  return list.some((u) => u.id === DEMO_USER.id) ? list : [DEMO_USER, ...list]
+}
+const publicUser = ({ password, ...u }) => u
+
