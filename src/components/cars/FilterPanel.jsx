@@ -40,3 +40,10 @@ function DualRange({ min, max, step, value, onChange, format }) {
   )
 }
 
+export const EMPTY_FILTERS = { make: '', model: '', color: '', minPrice: '', maxPrice: '', minYear: '', maxYear: '', maxMileage: '', fuel: [], transmission: [], condition: [], body: [], deals: false }
+
+export function countActive(f) {
+  return ['make', 'model', 'color', 'minPrice', 'maxPrice', 'minYear', 'maxYear', 'maxMileage'].filter((k) => f[k]).length +
+    ['fuel', 'transmission', 'condition', 'body'].reduce((n, k) => n + (f[k]?.length || 0), 0) + (f.deals ? 1 : 0)
+}
+
