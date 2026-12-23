@@ -129,3 +129,53 @@ function SearchBand() {
   )
 }
 
+/* ---------------- Featured lots: one tone band per car ---------------- */
+function FeaturedLots() {
+  const auctions = useAuctions()
+  const now = useNow()
+  const lots = FEATURED_LOTS.map((id) => auctions.find((a) => a.id === id)).filter((a) => a && auctionStatus(a, now) === 'live')
+  if (!lots.length) return null
+  return (
+    <section className="mt-24">
+      <div className="container-x"><SectionHeader index="01" eyebrow="Featured lots" title="This week in the auction room" action={<Button to="/auctions" variant="link">View all lots</Button>} /></div>
+      {lots.map((a, k) => (
+        <article key={a.id} style={{ backgroundColor: a.tone.bg, color: a.tone.fg }}>
+          <div className="container-x grid grid-cols-1 gap-10 py-14 lg:grid-cols-12 lg:items-center lg:py-20">
+            <Link to={`/auctions/${a.id}`} className={cn('group relative block overflow-hidden lg:col-span-7', k % 2 && 'lg:order-2')}>
+              <img src={a.hero} alt={a.title} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-[1200ms] group-hover:scale-[1.03]" style={{ backgroundColor: a.tone.deep }} />
+              <WatchButton id={a.id} className="absolute top-4 right-4" />
+            </Link>
+            <div className={cn('lg:col-span-5', k % 2 ? 'lg:order-1 lg:pr-8' : 'lg:pl-8')}>
+              <p className="label" style={{ color: a.tone.muted }}>No. {pad(k + 1)} — Lot {a.lot}</p>
+              <h3 className="display mt-4 text-[56px] sm:text-[72px]">{a.make} {a.model}</h3>
+              <p className="mt-1 font-display text-[28px] italic" style={{ color: a.tone.muted }}>{a.year} · {a.trim}</p>
+              <dl className="mt-8 grid grid-cols-2 text-[14px]">
+                {[['Mileage', formatMileage(a.mileage)], ['Power', `${a.horsepower} hp`], ['Engine', a.engine], ['Location', a.location]].map(([k2, v]) => (
+                  <div key={k2} className="border-t py-3 pr-3" style={{ borderColor: a.tone.muted }}>
+                    <dt className="text-[10.5px] uppercase tracking-[0.16em]" style={{ color: a.tone.muted }}>{k2}</dt>
+                    <dd className="mt-1">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-8 flex items-end justify-between gap-6 border-t pt-5" style={{ borderColor: a.tone.muted }}>
+                <div>
+                  <p className="text-[10.5px] uppercase tracking-[0.16em]" style={{ color: a.tone.muted }}>Current bid · {a.bids.length} bids</p>
+                  <p className="mt-1 font-display text-[44px] leading-none tabular">{formatPrice(currentBid(a))}</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-[10.5px] uppercase tracking-[0.16em]" style={{ color: a.tone.muted }}>Closes in</p>
+                  <CountdownText target={a.endsAt} className="mt-1 block font-display text-[30px] leading-none" />
+                </div>
+              </div>
+              <div className="mt-8 flex gap-3">
+                <Button to={`/auctions/${a.id}`} variant="inverse" style={{ color: a.tone.name === 'bone' ? undefined : a.tone.deep }}>Bid on this lot</Button>
+                <Button to={`/auctions/${a.id}`} variant="glass">Read the report</Button>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </section>
+  )
+}
+
