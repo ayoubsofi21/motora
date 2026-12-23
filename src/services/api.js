@@ -72,3 +72,25 @@ export async function getVehicles(filters = {}) {
   return { items: all.slice((page - 1) * pageSize, page * pageSize), total: all.length, page, pageSize, pages: Math.max(1, Math.ceil(all.length / pageSize)) }
 }
 
+export async function getVehicle(id) {
+  await wait(350)
+  if (shouldFail()) throw new ApiError('We could not load this vehicle.')
+  const v = allVehicles().find((x) => x.id === id)
+  if (!v) throw new ApiError('This vehicle is no longer listed.', 404)
+  const seller = sellers[v.sellerId] || v.seller
+  const similar = vehicles.filter((x) => x.id !== v.id && (x.body === v.body || x.make === v.make)).slice(0, 4)
+  return { vehicle: v, seller, similar }
+}
+
+export async function getVehiclesByIds(ids) {
+  await wait(300)
+  const map = new Map(allVehicles().map((v) => [v.id, v]))
+  return ids.map((id) => map.get(id)).filter(Boolean)
+}
+
+export function getVehicleSync(id) {
+  return allVehicles().find((x) => x.id === id)
+}
+
+/* ---------------- listings (sell a car) ---------------- */
+
