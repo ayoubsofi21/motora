@@ -1,0 +1,8 @@
+export const sellers = {
+  s1: { id: 's1', name: 'Northline Motors', type: 'Dealer', location: 'Los Angeles, CA', rating: 4.9, reviews: 412, verified: true, since: 2014, phone: '+1 (310) 555-0142', email: 'sales@northlinemotors.com', responseTime: 'Usually replies within 1 hour', avatar: 'NM' },
+  s2: { id: 's2', name: 'Apex Exotics', type: 'Dealer', location: 'Miami, FL', rating: 4.8, reviews: 268, verified: true, since: 2011, phone: '+1 (305) 555-0199', email: 'concierge@apexexotics.com', responseTime: 'Usually replies within 30 minutes', avatar: 'AE' },
+  s3: { id: 's3', name: 'Greenway EV', type: 'Dealer', location: 'Austin, TX', rating: 4.7, reviews: 189, verified: true, since: 2018, phone: '+1 (512) 555-0117', email: 'hello@greenwayev.com', responseTime: 'Usually replies within 2 hours', avatar: 'GE' },
+  s4: { id: 's4', name: 'Daniel Brooks', type: 'Private seller', location: 'Seattle, WA', rating: 4.9, reviews: 7, verified: true, since: 2021, phone: '+1 (206) 555-0163', email: 'd.brooks@mail.com', responseTime: 'Usually replies same day', avatar: 'DB' },
+  s5: { id: 's5', name: 'Sofia Marin', type: 'Private seller', location: 'Chicago, IL', rating: 5.0, reviews: 3, verified: false, since: 2023, phone: '+1 (312) 555-0178', email: 'sofia.marin@mail.com', responseTime: 'Usually replies within a day', avatar: 'SM' },
+  s6: { id: 's6', name: 'Heritage Classics', type: 'Dealer', location: 'New York, NY', rating: 4.8, reviews: 331, verified: true, since: 2006, phone: '+1 (212) 555-0108', email: 'desk@heritageclassics.com', responseTime: 'Usually replies within 1 hour', avatar: 'HC' },
+}
