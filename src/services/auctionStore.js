@@ -35,3 +35,13 @@ export const auctionStore = {
   get: (id) => auctions.find((a) => a.id === id),
 }
 
+export const currentBid = (a) => (a.bids[0] ? a.bids[0].amount : a.startingBid)
+export const minNextBid = (a) => (a.bids[0] ? a.bids[0].amount + a.increment : a.startingBid)
+export const reserveMet = (a) => currentBid(a) >= a.reserve
+
+export function auctionStatus(a, now = Date.now()) {
+  if (now < a.startsAt) return 'upcoming'
+  if (now >= a.endsAt) return 'ended'
+  return 'live'
+}
+
