@@ -60,3 +60,12 @@ export function Select({ label, error, hint, options, placeholder, className, op
   )
 }
 
+export function Textarea({ label, error, hint, className, optional, ...props }) {
+  const id = useId()
+  return (
+    <Wrap id={id} label={label} error={error} hint={hint} className={className} optional={optional}>
+      <textarea id={id} aria-invalid={!!error} className={cn(base, 'min-h-32 resize-y py-3 leading-relaxed', error ? 'border-live' : 'border-line')} {...props} />
+    </Wrap>
+  )
+}
+
