@@ -193,3 +193,12 @@ function ClosingSoon() {
   )
 }
 
+/* ---------------- Collections: editorial hover list ---------------- */
+const COLLECTIONS = [
+  { title: 'Grand tourers', note: 'Six-figure coupés built to cross continents', query: { body: ['Coupe'], minPrice: 150000 }, to: '/cars?body=Coupe&minPrice=150000' },
+  { title: 'Three pedals', note: 'Manual gearboxes, for drivers who still shift', query: { transmission: ['Manual'] }, to: '/cars?transmission=Manual' },
+  { title: 'Electric', note: 'Instant torque, silent arrival', query: { fuel: ['Electric', 'Hybrid'] }, to: '/cars?fuel=Electric,Hybrid' },
+  { title: 'Family & utility', note: 'SUVs and wagons with real space', query: { body: ['SUV', 'Wagon'] }, to: '/cars?body=SUV,Wagon' },
+  { title: 'Reduced this week', note: 'Sellers who moved on price', query: { deals: true }, to: '/cars?deals=1' },
+]
+
