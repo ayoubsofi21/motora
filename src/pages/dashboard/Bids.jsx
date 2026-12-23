@@ -1,0 +1,37 @@
+import { Link } from 'react-router-dom'
+import { Gavel, History, Trophy } from 'lucide-react'
+import Button from '../../components/ui/Button'
+import { Badge, EmptyState } from '../../components/ui/Feedback'
+import { DashHeader } from '../../components/dashboard/DashboardLayout'
+import { CountdownText } from '../../components/auctions/Countdown'
+import { useMyBids } from '../../hooks/useMyBids'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
+import { formatDate, formatPrice } from '../../lib/format'
+
+function Row({ b, ended }) {
+  const a = b.auction
+  return (
+    <div className="flex flex-col gap-5 border-t border-line py-5 sm:flex-row sm:items-center">
+      <Link to={`/auctions/${a.id}`} className="shrink-0"><img src={a.thumbs[0]} alt="" className="h-28 w-full object-cover sm:h-20 sm:w-28" /></Link>
+      <div className="min-w-0 flex-1">
+        <Link to={`/auctions/${a.id}`} className="font-display text-[24px] leading-none hover:italic">{a.title}</Link>
+        <p className="mt-1 text-[13px] text-muted">Lot #{a.lot} · {b.myBids} {b.myBids === 1 ? 'bid' : 'bids'} placed · {ended ? `ended ${formatDate(a.endsAt)}` : <>ends in <CountdownText target={a.endsAt} className="font-semibold text-ink" /></>}</p>
+      </div>
+      <div className="grid grid-cols-2 gap-6 text-sm sm:text-right">
+        <div><p className="text-[12px] text-muted">Your max</p><p className="tabular">{formatPrice(b.myBid)}</p></div>
+        <div><p className="text-[12px] text-muted">{ended ? 'Final' : 'Current'}</p><p className="tabular">{formatPrice(b.current)}</p></div>
+      </div>
+      <div className="flex items-center gap-3 sm:w-40 sm:flex-col sm:items-end">
+        {ended ? (
+          <Badge tone={b.won ? 'accent' : b.top ? 'warn' : 'neutral'}>{b.won ? <><Trophy className="size-3" /> Won</> : b.top ? 'Reserve not met' : 'Outbid'}</Badge>
+        ) : (
+          <>
+            <Badge tone={b.top ? 'success' : 'danger'}>{b.top ? 'Winning' : 'Outbid'}</Badge>
+            {!b.top && <Button to={`/auctions/${a.id}`} size="sm" variant="accent">Raise bid</Button>}
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
+
