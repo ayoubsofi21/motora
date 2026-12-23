@@ -21,3 +21,7 @@ import { formatMileage, formatPrice } from '../lib/format'
 import { cn } from '../lib/cn'
 
 const HERO_LOTS = ['lot-1043', 'lot-1042', 'lot-1046', 'lot-1045']
+const FEATURED_LOTS = ['lot-1044', 'lot-1050', 'lot-1047']
+const SLIDE_MS = 8000
+const pad = (n) => String(n).padStart(2, '0')
+
