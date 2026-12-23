@@ -58,3 +58,16 @@
   :focus-visible { outline: 1.5px solid currentColor; outline-offset: 3px; }
 }
 
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1440px] px-5 md:px-10; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .link-u { @apply underline decoration-current/30 underline-offset-4 transition hover:decoration-current; }
+  .skeleton {
+    background: linear-gradient(90deg, #e3d9ca 0px, #ece4d7 160px, #e3d9ca 320px);
+    background-size: 800px 100%;
+    @apply animate-shimmer;
+  }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
