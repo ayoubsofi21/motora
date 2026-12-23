@@ -61,3 +61,13 @@ function FinanceCalculator({ price }) {
   )
 }
 
+function DetailsSkeleton() {
+  return (
+    <div className="container-x pt-[120px]">
+      <Skeleton className="h-3 w-52" />
+      <Skeleton className="mt-6 h-24 w-2/3" />
+      <Skeleton className="mt-10 aspect-[16/8]" />
+    </div>
+  )
+}
+
