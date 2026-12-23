@@ -41,3 +41,27 @@ export default function CarCard({ car, layout = 'grid', className }) {
   )
 }
 
+function CarRow({ car, className }) {
+  const title = `${car.make} ${car.model}`
+  return (
+    <Link to={`/cars/${car.id}`} className={cn('group grid gap-5 border-t border-line py-5 sm:grid-cols-[260px_1fr_auto] sm:items-center', className)}>
+      <div className="relative aspect-[16/10] overflow-hidden" style={{ backgroundColor: car.tone?.bg }}>
+        <img src={car.image} alt={`${car.year} ${title}`} loading="lazy" className="size-full object-cover transition duration-700 group-hover:scale-[1.04]" />
+        <div className="absolute top-2.5 left-2.5"><CarBadge car={car} /></div>
+      </div>
+      <div className="min-w-0">
+        <p className="label">{car.year} · {car.condition} · {car.location}</p>
+        <h3 className="mt-1.5 text-[34px] leading-none">{title} <span className="text-muted italic">{car.trim}</span></h3>
+        <p className="mt-3 text-[13px] text-muted">{[shortMileage(car.mileage), car.fuel, car.transmission, car.body, car.horsepower && `${car.horsepower} hp`].filter(Boolean).join('  ·  ')}</p>
+      </div>
+      <div className="flex items-center justify-between gap-6 sm:flex-col sm:items-end">
+        <p className="text-right">
+          {car.originalPrice && <span className="block text-[12px] text-subtle line-through tabular">{formatPrice(car.originalPrice)}</span>}
+          <span className="text-2xl font-medium tabular">{formatPrice(car.price)}</span>
+        </p>
+        <FavoriteButton id={car.id} label={title} withText />
+      </div>
+    </Link>
+  )
+}
+
