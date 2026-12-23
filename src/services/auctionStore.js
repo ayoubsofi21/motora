@@ -17,3 +17,21 @@ if (!anchor || Date.now() - anchor > RESET_AFTER) {
 const extraBids = storage.get('auctionBids', {})
 const endOverrides = storage.get('auctionEnds', {})
 
+let auctions = buildAuctions(anchor).map((a) => ({
+  ...a,
+  endsAt: endOverrides[a.id] ?? a.endsAt,
+  bids: [...(extraBids[a.id] || []), ...a.bids].sort((x, y) => y.amount - x.amount),
+}))
+
+const listeners = new Set()
+const emit = () => listeners.forEach((l) => l())
+
+export const auctionStore = {
+  subscribe(fn) {
+    listeners.add(fn)
+    return () => listeners.delete(fn)
+  },
+  getSnapshot: () => auctions,
+  get: (id) => auctions.find((a) => a.id === id),
+}
+
