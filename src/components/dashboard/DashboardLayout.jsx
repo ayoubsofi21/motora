@@ -47,3 +47,14 @@ export default function DashboardLayout() {
   )
 }
 
+export function DashHeader({ title, description, action }) {
+  return (
+    <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h1 className="display text-[52px] sm:text-[64px]">{title}</h1>
+        {description && <p className="mt-3 text-[15px] text-muted">{description}</p>}
+      </div>
+      {action}
+    </div>
+  )
+}
