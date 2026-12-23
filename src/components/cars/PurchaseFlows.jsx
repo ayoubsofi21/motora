@@ -113,3 +113,51 @@ export function BuyModal({ car, open, onClose }) {
   )
 }
 
+export function OfferModal({ car, open, onClose }) {
+  const { user } = useAuth()
+  const { addOrder } = useStore()
+  const toast = useToast()
+  const [amount, setAmount] = useState('')
+  const [note, setNote] = useState('')
+  const [errors, setErrors] = useState({})
+  const [busy, setBusy] = useState(false)
+  const floor = Math.round(car.price * 0.8)
+
+  const submit = async (e) => {
+    e.preventDefault()
+    const errs = validate({ amount }, { amount: [rules.required('Offer amount'), rules.number('Offer', { min: floor, max: car.price })] })
+    setErrors(errs)
+    if (Object.keys(errs).length) return
+    setBusy(true)
+    await wait(900)
+    addOrder({ id: `OFR-${Math.floor(100000 + Math.random() * 900000)}`, vehicleId: car.id, title: carTitle(car), image: car.thumbs?.[0] || car.image, type: 'Offer', amount: +amount, note, delivery: '—', payment: '—', status: 'Pending', createdAt: new Date().toISOString() })
+    setBusy(false)
+    toast(`Offer of ${formatPrice(+amount)} sent to the seller`)
+    setAmount(''); setNote('')
+    onClose()
+  }
+
+  return (
+    <Modal open={open} onClose={onClose} title="Make an offer" size="sm">
+      {!user ? (
+        <div className="text-center">
+          <p className="text-muted">Sign in to send an offer to the seller.</p>
+          <Button to="/login" state={{ from: `/cars/${car.id}` }} className="mt-6 w-full">Sign in</Button>
+        </div>
+      ) : (
+        <form onSubmit={submit} noValidate className="space-y-4">
+          <p className="text-sm text-muted">Asking price <span className="font-semibold text-ink">{formatPrice(car.price)}</span>. Offers below {formatPrice(floor)} are automatically declined.</p>
+          <Input label="Your offer (USD)" inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value.replace(/[^\d]/g, ''))} placeholder={String(Math.round(car.price * 0.95))} error={errors.amount} />
+          <div className="flex gap-2">
+            {[0.9, 0.95, 0.97].map((p) => (
+              <button key={p} type="button" onClick={() => setAmount(String(Math.round((car.price * p) / 100) * 100))} className="flex-1 border border-line py-2 text-[12.5px] tabular hover:border-ink">{formatPrice(Math.round((car.price * p) / 100) * 100)}</button>
+            ))}
+          </div>
+          <Textarea label="Message to seller" optional value={note} onChange={(e) => setNote(e.target.value)} placeholder="I can close this week with financing pre-approved…" />
+          <Button type="submit" className="w-full" size="lg" loading={busy}>Send offer</Button>
+        </form>
+      )}
+    </Modal>
+  )
+}
+
