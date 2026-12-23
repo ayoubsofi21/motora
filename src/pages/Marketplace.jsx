@@ -23,3 +23,25 @@ const SORTS = [
   { value: 'mileage-asc', label: 'Mileage: lowest first' },
 ]
 
+function parse(params) {
+  const f = { ...EMPTY_FILTERS }
+  for (const k of Object.keys(EMPTY_FILTERS)) {
+    const v = params.get(k)
+    if (v === null) continue
+    if (ARRAY_KEYS.includes(k)) f[k] = v.split(',').filter(Boolean)
+    else if (k === 'deals') f.deals = v === '1'
+    else f[k] = v
+  }
+  return f
+}
+
+function serialize(filters, extra) {
+  const p = new URLSearchParams()
+  for (const [k, v] of Object.entries({ ...filters, ...extra })) {
+    if (Array.isArray(v)) v.length && p.set(k, v.join(','))
+    else if (v === true) p.set(k, '1')
+    else if (v && v !== 'featured' && !(k === 'page' && +v === 1)) p.set(k, v)
+  }
+  return p
+}
+
