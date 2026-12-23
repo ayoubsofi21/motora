@@ -45,3 +45,16 @@ function serialize(filters, extra) {
   return p
 }
 
+function activeChips(f) {
+  const chips = []
+  if (f.make) chips.push(['make', f.make])
+  if (f.model) chips.push(['model', f.model])
+  if (f.color) chips.push(['color', `${COLOR_LABEL[f.color]} paint`])
+  if (f.minPrice || f.maxPrice) chips.push(['price', `${f.minPrice ? compactPrice(+f.minPrice) : '$0'} – ${f.maxPrice ? compactPrice(+f.maxPrice) : 'any'}`])
+  if (f.minYear || f.maxYear) chips.push(['year', `${f.minYear || 'Any'} – ${f.maxYear || 'Any'}`])
+  if (f.maxMileage) chips.push(['maxMileage', `< ${formatNumber(+f.maxMileage)} mi`])
+  ARRAY_KEYS.forEach((k) => f[k].forEach((v) => chips.push([k, v, v])))
+  if (f.deals) chips.push(['deals', 'Price drops'])
+  return chips
+}
+
