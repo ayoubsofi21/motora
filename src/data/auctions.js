@@ -30,3 +30,35 @@ function seeded(n) {
   return () => ((x = (x * 9301 + 49297) % 233280) / 233280)
 }
 
+export function buildAuctions(anchor) {
+  return RAW.map((a, i) => {
+    const rnd = seeded(i + 7)
+    const startsAt = anchor + (a.startOffset ?? -3 * 24 * H)
+    const endsAt = anchor + a.endOffset
+    const bids = []
+    let amount = a.start
+    const span = Math.min(endsAt, anchor) - startsAt
+    for (let b = 0; b < a.bids; b++) {
+      amount += a.increment * (1 + Math.floor(rnd() * 3))
+      bids.push({ id: `${a.id}-b${b}`, bidder: BIDDERS[Math.floor(rnd() * BIDDERS.length)], amount, at: startsAt + (span * (b + 1)) / (a.bids + 1) })
+    }
+    return {
+      id: a.id,
+      lot: a.id.replace('lot-', ''),
+      title: `${a.year} ${a.make} ${a.model} ${a.trim}`,
+      make: a.make, model: a.model, trim: a.trim, year: a.year, mileage: a.mileage, color: a.color, engine: a.engine,
+      horsepower: a.horsepower, transmission: a.transmission, fuel: a.fuel, drivetrain: a.drivetrain, location: a.location,
+      image: img(a.photo, 900),
+      hero: img(a.photo, 2200, 80),
+      tone: toneFor(a.color),
+      images: galleryOf(a.photo, 1600, 1000),
+      thumbs: galleryOf(a.photo, 240, 150, 60),
+      startingBid: a.start, increment: a.increment, reserve: a.reserve,
+      startsAt, endsAt, featured: !!a.featured,
+      watchers: 40 + Math.floor(rnd() * 380),
+      bids: bids.reverse(), // newest first
+      description: `Offered from a ${a.location.split(',')[0]} collection, this ${a.year} ${a.make} ${a.model} ${a.trim} shows ${a.mileage.toLocaleString()} miles and is finished in ${a.color}. The ${a.engine} produces ${a.horsepower} hp. The car has been inspected by Motora's specialists, comes with documented service history, and will be sold on a clean title. Bids placed in the final two minutes extend the auction by two minutes.`,
+      highlights: ['Clean title, no accidents reported', 'Full service history on file', 'Independent 200-point inspection', `${a.mileage < 5000 ? 'Delivery miles' : 'Documented mileage'}`, 'Original keys, books and accessories'],
+    }
+  })
+}
