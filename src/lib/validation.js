@@ -21,3 +21,22 @@ export const rules = {
   match: (other, msg = 'Values do not match') => (v, all) => (v !== all[other] ? msg : ''),
 }
 
+export function validate(values, schema) {
+  const errors = {}
+  for (const [field, fieldRules] of Object.entries(schema)) {
+    for (const rule of fieldRules) {
+      const err = rule(values[field], values)
+      if (err) { errors[field] = err; break }
+    }
+  }
+  return errors
+}
+
+export function passwordStrength(v = '') {
+  let score = 0
+  if (v.length >= 8) score++
+  if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score++
+  if (/\d/.test(v)) score++
+  if (/[^A-Za-z0-9]/.test(v) || v.length >= 12) score++
+  return score
+}
