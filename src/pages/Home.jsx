@@ -280,3 +280,32 @@ function Recent() {
   )
 }
 
+/* ---------------- Sell band ---------------- */
+function SellBand() {
+  return (
+    <section className="mt-28 bg-accent text-paper">
+      <div className="container-x grid grid-cols-1 gap-12 py-20 lg:grid-cols-12 lg:items-center">
+        <div className="lg:col-span-6">
+          <p className="label text-paper/60">Consign with Motora</p>
+          <h2 className="display mt-5 text-[60px] sm:text-[88px]">Sell it <span className="italic">properly.</span></h2>
+          <ol className="mt-10 max-w-md">
+            {[['Value', 'A specialist prices your car against real results, not guesses.'], ['Present', 'Professional photography and a published inspection report.'], ['Close', 'Escrowed payment, paperwork and enclosed collection handled for you.']].map(([t, d], k) => (
+              <li key={t} className="grid grid-cols-[48px_1fr] gap-2 border-t border-paper/25 py-4">
+                <span className="text-[12px] text-paper/60 tabular">{pad(k + 1)}</span>
+                <span><span className="font-display text-2xl">{t}</span><span className="mt-1 block text-[14px] text-paper/70">{d}</span></span>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button to="/sell" variant="inverse" size="lg" className="text-accent-deep">List your car</Button>
+            <Button to="/contact?topic=auction" variant="glass" size="lg">Consign to auction</Button>
+          </div>
+        </div>
+        <div className="lg:col-span-6">
+          <img src={img('1507136566006-cfc505b114fc', 1400)} alt="Red Jaguar F-Type parked in front of a townhouse" loading="lazy" className="aspect-[4/5] w-full bg-accent-deep object-cover sm:aspect-[4/3] lg:aspect-[4/5]" />
+        </div>
+      </div>
+    </section>
+  )
+}
+
