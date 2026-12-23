@@ -74,3 +74,13 @@ export async function placeBid(id, amount, user) {
   return bid
 }
 
+// Simulates another participant outbidding. Called on an interval from the auction page.
+export function simulateRivalBid(id) {
+  const a = auctionStore.get(id)
+  if (!a || auctionStatus(a) !== 'live') return null
+  const bidder = BIDDERS[Math.floor(Math.random() * BIDDERS.length)]
+  const amount = minNextBid(a) + a.increment * Math.floor(Math.random() * 2)
+  const bid = { id: `${id}-r${Date.now()}`, bidder, amount, at: Date.now() }
+  commit(id, bid)
+  return bid
+}
