@@ -45,3 +45,19 @@ export function auctionStatus(a, now = Date.now()) {
   return 'live'
 }
 
+function commit(id, bid) {
+  auctions = auctions.map((a) => {
+    if (a.id !== id) return a
+    let endsAt = a.endsAt
+    if (endsAt - bid.at < SNIPE_WINDOW) {
+      endsAt = bid.at + SNIPE_WINDOW
+      endOverrides[id] = endsAt
+      storage.set('auctionEnds', endOverrides)
+    }
+    return { ...a, endsAt, bids: [bid, ...a.bids] }
+  })
+  extraBids[id] = [bid, ...(extraBids[id] || [])]
+  storage.set('auctionBids', extraBids)
+  emit()
+}
+
