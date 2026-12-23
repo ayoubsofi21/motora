@@ -11,3 +11,18 @@ export const TONES = {
   olive: { name: 'olive', bg: '#4b5340', deep: '#373d2f', fg: '#f1eee2', muted: 'rgba(241,238,226,0.64)' },
 }
 
+const RULES = [
+  [/rosso|red|firenze|toronto|jupiter|dynamite/i, 'oxblood'],
+  [/yellow|solarbeam|marino/i, 'ochre'],
+  [/arancio|orange/i, 'rust'],
+  [/black|obsidian|jet|mythos|carbon|shadow|pitch|onyx|santorini|phantom|nocturne|magno/i, 'espresso'],
+  [/blue|portimao|denim|reef|riverside|celestial|blu /i, 'slate'],
+  [/green|python/i, 'olive'],
+  [/white|pearl|polar|crayon|glacier|arctic|bianco|star|platinum/i, 'bone'],
+  [/gr[ae]y|nardo|daytona|selenite|lunar|grigio|gun|brands|predawn|silver/i, 'stone'],
+]
+
+export function toneFor(color = '') {
+  const hit = RULES.find(([re]) => re.test(color))
+  return TONES[hit ? hit[1] : 'stone']
+}
