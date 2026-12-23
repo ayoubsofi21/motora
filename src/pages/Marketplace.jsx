@@ -14,3 +14,12 @@ import { cn } from '../lib/cn'
 import { COLOR_LABEL } from '../lib/smartSearch'
 
 const ARRAY_KEYS = ['fuel', 'transmission', 'condition', 'body']
+const SORTS = [
+  { value: 'featured', label: 'Featured' },
+  { value: 'newest', label: 'Newest listed' },
+  { value: 'price-asc', label: 'Price: low to high' },
+  { value: 'price-desc', label: 'Price: high to low' },
+  { value: 'year-desc', label: 'Year: newest first' },
+  { value: 'mileage-asc', label: 'Mileage: lowest first' },
+]
+
