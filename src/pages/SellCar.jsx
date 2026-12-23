@@ -37,3 +37,20 @@ const SCHEMAS = [
   {},
 ]
 
+function Stepper({ step, onJump }) {
+  return (
+    <ol className="no-scrollbar flex gap-2 overflow-x-auto">
+      {STEPS.map((s, i) => (
+        <li key={s} className="flex-1">
+          <button type="button" disabled={i > step} onClick={() => onJump(i)} className="w-full min-w-[84px] text-left disabled:cursor-default">
+            <span className={cn('block h-px transition-colors', i <= step ? 'bg-ink' : 'bg-line')} />
+            <span className={cn('mt-3 flex items-center gap-1.5 text-[13px]', i === step ? 'font-display text-[20px] italic leading-none text-ink' : i < step ? 'text-ink' : 'text-subtle')}>
+              {i < step ? <Check className="size-3.5" /> : <span className="tabular">{i + 1}.</span>} {s}
+            </span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
