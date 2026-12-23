@@ -35,3 +35,36 @@ export function WatchButton({ id, className, label }) {
   )
 }
 
+// Auction lot: photo on its tone, then a three-column hairline data row.
+export default function AuctionCard({ auction: a, className }) {
+  const now = useNow()
+  const status = auctionStatus(a, now)
+  return (
+    <Link to={`/auctions/${a.id}`} className={cn('group block', className)}>
+      <div className="relative aspect-[4/3] overflow-hidden" style={{ backgroundColor: a.tone.bg }}>
+        <img src={a.image} alt={a.title} loading="lazy" className={cn('size-full object-cover transition duration-[900ms] group-hover:scale-[1.035]', status === 'ended' && 'grayscale-[70%]')} />
+        <div className="absolute top-3 left-3"><StatusBadge auction={a} now={now} /></div>
+        <WatchButton id={a.id} className="absolute top-3 right-3" />
+      </div>
+      <p className="label mt-4">Lot {a.lot} · {formatMileage(a.mileage)}</p>
+      <h3 className="mt-1.5 line-clamp-1 text-[27px] leading-none">{a.year} {a.make} {a.model}</h3>
+      <dl className="mt-4 grid grid-cols-3 border-t border-line pt-3 text-[13px]">
+        <div>
+          <dt className="text-[10.5px] uppercase tracking-[0.14em] text-muted">{status === 'upcoming' ? 'Opens at' : status === 'ended' ? 'Final' : 'Bid'}</dt>
+          <dd className="mt-0.5 font-medium tabular">{formatPrice(currentBid(a))}</dd>
+        </div>
+        <div className="border-l border-line pl-3">
+          <dt className="text-[10.5px] uppercase tracking-[0.14em] text-muted">{status === 'upcoming' ? 'Opens in' : 'Ends'}</dt>
+          <dd className={cn('mt-0.5 font-medium', status === 'live' && a.endsAt - now < 3_600_000 && 'text-live')}>
+            {status === 'ended' ? new Date(a.endsAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : <CountdownText target={status === 'upcoming' ? a.startsAt : a.endsAt} />}
+          </dd>
+        </div>
+        <div className="border-l border-line pl-3">
+          <dt className="text-[10.5px] uppercase tracking-[0.14em] text-muted">Bids</dt>
+          <dd className="mt-0.5 font-medium tabular">{a.bids.length}</dd>
+        </div>
+      </dl>
+    </Link>
+  )
+}
+
